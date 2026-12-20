@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `EarlyCloseHoliday` record gains a leading `id` component. The existing 5-argument constructor is kept, but record deconstruction patterns over `EarlyCloseHoliday` need the extra component
 - Holiday `equals`/`hashCode` now include the id (no effect unless an explicit id differs from the derived one)
+- `AbstractHolidayCalendarService` now rejects a null code. Services that implement `HolidayCalendarService` directly (without the abstract base class) must override `getCalendarType()` before `getMetadata()` can be used
 
 ## [2.1.0] - 2026-08-07
 
