@@ -29,6 +29,7 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Service for provision of the London Stock Exchange (LSE) trading holiday
@@ -48,6 +49,11 @@ public class HolidayCalendarServiceXLON extends AbstractHolidayCalendarService {
 
     public HolidayCalendarServiceXLON() {
         super(CODE, NAME);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("GB");
     }
 
     @Override

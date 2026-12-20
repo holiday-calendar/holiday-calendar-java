@@ -63,19 +63,42 @@ import static java.util.Objects.requireNonNull;
  * @see HolidayCalendar#calculateEarlyCloses(int)
  * @author <a href="mailto:dave@holiday-calendar.org">Dave Joyce</a>
  */
-public record EarlyCloseHoliday(String name, String description, Observance observance,
+public record EarlyCloseHoliday(String id, String name, String description, Observance observance,
                                  LocalTime closeTime, ZoneId zoneId) implements Holiday {
+
+    /** Suffix appended to the name-derived id of an early close. */
+    public static final String ID_SUFFIX = "-early-close";
 
     /**
      * Canonical constructor.
+     *
+     * @param id stable holiday id, or {@code null} to derive one from the name
+     *        plus {@link #ID_SUFFIX} (e.g. {@code christmas-eve-early-close}),
+     *        which keeps it distinct from a full closure with the same name
+     * @since 2.2.0
      */
     public EarlyCloseHoliday {
         requireNonNull(name, "Argument 'name' cannot be null");
+        id = id != null ? HolidayIds.requireValid(id) : HolidayIds.fromName(name) + ID_SUFFIX;
         description = Optional.ofNullable(description).orElse("");
         requireNonNull(observance, "Argument 'observance' cannot be null");
         requireNonNull(closeTime, "Argument 'closeTime' cannot be null");
         requireNonNull(zoneId, "Argument 'zoneId' cannot be null");
     }
+
+    /**
+     * Construct an early close with an id derived from its name.
+     */
+    public EarlyCloseHoliday(String name, String description, Observance observance,
+                             LocalTime closeTime, ZoneId zoneId) {
+        this(null, name, description, observance, closeTime, zoneId);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getId() { return id; }
 
     @Override
     public String getName() { return name; }

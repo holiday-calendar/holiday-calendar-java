@@ -22,6 +22,7 @@ import org.holiday.calendar.function.DateRoll;
 
 import java.time.*;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -53,6 +54,12 @@ public class HolidayCalendar {
     private final DateRoll dateRoll;
     private final Set<DayOfWeek> weekendDays;
     private final Set<Holiday> holidays;
+
+    /**
+     * Lazily populated cache of observed holiday dates by nominal year, used
+     * by the business day methods. Safe because instances are immutable.
+     */
+    private final Map<Integer, Map<LocalDate, List<HolidayDate>>> observedByYear = new ConcurrentHashMap<>();
 
     /**
      * Construct a new holiday calendar object.
@@ -374,6 +381,194 @@ public class HolidayCalendar {
                 (a, b) -> a,
                 TreeMap::new
             ));
+    }
+
+    // -------------------------------------------------------------------------
+    // Business days (since 2.2.0)
+    // -------------------------------------------------------------------------
+
+    /**
+     * Upper bound on consecutive non-business days searched before giving up,
+     * which guards against calendars on which no business day can ever occur.
+     */
+    static final int MAX_CONSECUTIVE_NON_BUSINESS_DAYS = 366;
+
+    /**
+     * Determine if the given date falls on the weekend as defined by this
+     * holiday calendar.
+     *
+     * @param date date to check
+     * @return {@code true} if the day of week of {@code date} is a weekend day
+     * @since 2.2.0
+     */
+    public boolean isWeekend(final LocalDate date) {
+        return weekendDays.contains(requireNonNull(date, "Argument 'date' cannot be null").getDayOfWeek());
+    }
+
+    /**
+     * Get the holidays <em>observed</em> on the given date, i.e. after date
+     * rolling. A holiday whose nominal date falls on a weekend and is rolled to
+     * a weekday is reported on the weekday, not on the weekend day. Early
+     * closes are not included (see {@link #calculateEarlyCloses(int)}).
+     *
+     * @param date date to check
+     * @return list of holidays observed on {@code date}; empty if none
+     * @since 2.2.0
+     */
+    public List<HolidayDate> holidaysOn(final LocalDate date) {
+        requireNonNull(date, "Argument 'date' cannot be null");
+        // A rolled date may cross a year boundary (e.g. Jan 1 on a Saturday
+        // observed on Dec 31 of the previous year), so look at both neighbours.
+        final int year = date.getYear();
+        List<HolidayDate> result = null;
+        for (int y = year - 1; y <= year + 1; y++) {
+            final List<HolidayDate> found = observedDates(y).get(date);
+            if (found != null) {
+                if (result == null) result = new ArrayList<>(found.size());
+                result.addAll(found);
+            }
+        }
+        return result == null ? List.of() : List.copyOf(result);
+    }
+
+    /**
+     * Determine if a holiday is observed on the given date (after date
+     * rolling). Early closes do not count as holidays here.
+     *
+     * @param date date to check
+     * @return {@code true} if at least one holiday is observed on {@code date}
+     * @since 2.2.0
+     */
+    public boolean isHoliday(final LocalDate date) {
+        return !holidaysOn(date).isEmpty();
+    }
+
+    /**
+     * Determine if the given date is a business day: neither a weekend day nor
+     * a day on which a holiday is observed. Early-close days are business days.
+     *
+     * @param date date to check
+     * @return {@code true} if {@code date} is a business day on this calendar
+     * @since 2.2.0
+     */
+    public boolean isBusinessDay(final LocalDate date) {
+        return !isWeekend(date) && !isHoliday(date);
+    }
+
+    /**
+     * Get the first business day strictly after the given date.
+     *
+     * @param date starting date (need not be a business day)
+     * @return next business day after {@code date}
+     * @throws IllegalStateException if no business day exists within
+     *         {@value #MAX_CONSECUTIVE_NON_BUSINESS_DAYS} days
+     * @since 2.2.0
+     */
+    public LocalDate nextBusinessDay(final LocalDate date) {
+        return step(requireNonNull(date, "Argument 'date' cannot be null"), 1);
+    }
+
+    /**
+     * Get the last business day strictly before the given date.
+     *
+     * @param date starting date (need not be a business day)
+     * @return previous business day before {@code date}
+     * @throws IllegalStateException if no business day exists within
+     *         {@value #MAX_CONSECUTIVE_NON_BUSINESS_DAYS} days
+     * @since 2.2.0
+     */
+    public LocalDate previousBusinessDay(final LocalDate date) {
+        return step(requireNonNull(date, "Argument 'date' cannot be null"), -1);
+    }
+
+    /**
+     * Get the given date if it is a business day, otherwise the next business
+     * day after it (the "following" business day convention).
+     *
+     * @param date date to adjust
+     * @return {@code date} or the first business day after it
+     * @since 2.2.0
+     */
+    public LocalDate nextOrSameBusinessDay(final LocalDate date) {
+        return isBusinessDay(date) ? date : nextBusinessDay(date);
+    }
+
+    /**
+     * Get the given date if it is a business day, otherwise the last business
+     * day before it (the "preceding" business day convention).
+     *
+     * @param date date to adjust
+     * @return {@code date} or the last business day before it
+     * @since 2.2.0
+     */
+    public LocalDate previousOrSameBusinessDay(final LocalDate date) {
+        return isBusinessDay(date) ? date : previousBusinessDay(date);
+    }
+
+    /**
+     * Move the given date by a number of business days. The start date itself
+     * is never counted: {@code addBusinessDays(d, 1)} is the same as
+     * {@link #nextBusinessDay(LocalDate) nextBusinessDay(d)}, and a negative
+     * count moves backwards. A count of zero returns {@code date} unchanged,
+     * even if it is not a business day; combine with
+     * {@link #nextOrSameBusinessDay(LocalDate)} if it should be adjusted.
+     *
+     * <p>For any business day {@code d},
+     * {@code businessDaysBetween(d, addBusinessDays(d, n)) == n}.</p>
+     *
+     * @param date starting date (need not be a business day)
+     * @param businessDays number of business days to move; may be negative
+     * @return the resulting date
+     * @throws IllegalStateException if no business day exists within
+     *         {@value #MAX_CONSECUTIVE_NON_BUSINESS_DAYS} days
+     * @since 2.2.0
+     */
+    public LocalDate addBusinessDays(final LocalDate date, final int businessDays) {
+        LocalDate result = requireNonNull(date, "Argument 'date' cannot be null");
+        final int direction = Integer.signum(businessDays);
+        for (int i = 0; i != businessDays; i += direction) {
+            result = step(result, direction);
+        }
+        return result;
+    }
+
+    /**
+     * Count the business days in the half-open range {@code [startInclusive, endExclusive)}.
+     * If {@code endExclusive} is before {@code startInclusive}, the result is
+     * the negated count of business days in {@code [endExclusive, startInclusive)}.
+     *
+     * @param startInclusive first date of the range
+     * @param endExclusive day after the last date of the range
+     * @return number of business days in the range, negative if the range is reversed
+     * @since 2.2.0
+     */
+    public int businessDaysBetween(final LocalDate startInclusive, final LocalDate endExclusive) {
+        requireNonNull(startInclusive, "Argument 'startInclusive' cannot be null");
+        requireNonNull(endExclusive, "Argument 'endExclusive' cannot be null");
+        if (endExclusive.isBefore(startInclusive)) {
+            return -businessDaysBetween(endExclusive, startInclusive);
+        }
+        int count = 0;
+        for (LocalDate d = startInclusive; d.isBefore(endExclusive); d = d.plusDays(1)) {
+            if (isBusinessDay(d)) count++;
+        }
+        return count;
+    }
+
+    private LocalDate step(final LocalDate from, final int direction) {
+        LocalDate d = from;
+        for (int i = 0; i < MAX_CONSECUTIVE_NON_BUSINESS_DAYS; i++) {
+            d = d.plusDays(direction);
+            if (isBusinessDay(d)) return d;
+        }
+        throw new IllegalStateException("No business day found within " + MAX_CONSECUTIVE_NON_BUSINESS_DAYS
+            + " days " + (direction > 0 ? "after " : "before ") + from + " on calendar " + code);
+    }
+
+    private Map<LocalDate, List<HolidayDate>> observedDates(final int year) {
+        return observedByYear.computeIfAbsent(year, y -> calculate(y).stream()
+            .collect(Collectors.groupingBy(HolidayDate::getDate,
+                Collectors.collectingAndThen(Collectors.toList(), List::copyOf))));
     }
 
     // -------------------------------------------------------------------------

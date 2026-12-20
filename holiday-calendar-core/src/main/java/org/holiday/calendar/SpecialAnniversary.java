@@ -33,12 +33,25 @@ import static java.util.Objects.requireNonNull;
  */
 public final class SpecialAnniversary implements Holiday {
 
+    private final String id;
     private final String name;
     private final String description;
     private final LocalDate anniversaryDate;
     private final boolean rollable;
 
     public SpecialAnniversary(String name, String description, LocalDate anniversaryDate, boolean rollable) {
+        this(null, name, description, anniversaryDate, rollable);
+    }
+
+    /**
+     * Canonical constructor.
+     *
+     * @param id stable holiday id, or {@code null} to derive one from the name
+     *        (see {@link HolidayIds#fromName(String)})
+     * @since 2.2.0
+     */
+    public SpecialAnniversary(String id, String name, String description, LocalDate anniversaryDate, boolean rollable) {
+        this.id = HolidayIds.resolve(id, requireNonNull(name, "Argument 'name' cannot be null"));
         this.name = requireNonNull(name, "Argument 'name' cannot be null");
         this.description = Optional.ofNullable(description).orElse("");
         this.anniversaryDate = requireNonNull(anniversaryDate, "Argument 'anniversaryDate' cannot be null");
@@ -48,6 +61,12 @@ public final class SpecialAnniversary implements Holiday {
     public SpecialAnniversary(String name, String description, LocalDate anniversaryDate) {
         this(name, description, anniversaryDate, false);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getId() { return id; }
 
     @Override
     public String getName() { return name; }
@@ -78,6 +97,7 @@ public final class SpecialAnniversary implements Holiday {
         if (this == o) return true;
         if (!(o instanceof SpecialAnniversary that)) return false;
         return rollable == that.rollable
+            && id.equals(that.id)
             && name.equals(that.name)
             && description.equals(that.description)
             && anniversaryDate.equals(that.anniversaryDate);
@@ -85,7 +105,7 @@ public final class SpecialAnniversary implements Holiday {
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, anniversaryDate, rollable);
+        return Objects.hash(id, name, description, anniversaryDate, rollable);
     }
 
     @Override

@@ -64,6 +64,7 @@ public sealed interface Holiday permits FixedHoliday, FloatingHoliday, SpecialAn
     class HolidayBuilder {
 
         private Type type = Type.FIXED;
+        private String id;
         private String name;
         private String description;
         private boolean rollable = true;
@@ -88,6 +89,20 @@ public sealed interface Holiday permits FixedHoliday, FloatingHoliday, SpecialAn
 
         public HolidayBuilder type(final String type) {
             return type(Type.valueOf(type.trim().toUpperCase()));
+        }
+
+        /**
+         * Set the stable id of the holiday. Optional: when not set, the id is
+         * derived from the name (see {@link HolidayIds#fromName(String)}).
+         * Set it explicitly when renaming a holiday, so its id does not change.
+         *
+         * @param id lowercase hyphen-separated slug, e.g. {@code new-years-day}
+         * @return this builder
+         * @since 2.2.0
+         */
+        public HolidayBuilder id(final String id) {
+            this.id = id;
+            return this;
         }
 
         public HolidayBuilder name(final String name) {
@@ -147,10 +162,10 @@ public sealed interface Holiday permits FixedHoliday, FloatingHoliday, SpecialAn
          */
         public Holiday build() {
             return switch (java.util.Objects.requireNonNull(type, "Parameter 'type' cannot be null")) {
-                case FIXED            -> new FixedHoliday(name, description, monthDay, rollable);
-                case FLOATING         -> new FloatingHoliday(name, description, observance, rollable);
-                case SPECIAL_ANNIVERSARY -> new SpecialAnniversary(name, description, anniversaryDate, rollable);
-                case EARLY_CLOSE      -> new EarlyCloseHoliday(name, description, observance, closeTime, zoneId);
+                case FIXED            -> new FixedHoliday(id, name, description, monthDay, rollable);
+                case FLOATING         -> new FloatingHoliday(id, name, description, observance, rollable);
+                case SPECIAL_ANNIVERSARY -> new SpecialAnniversary(id, name, description, anniversaryDate, rollable);
+                case EARLY_CLOSE      -> new EarlyCloseHoliday(id, name, description, observance, closeTime, zoneId);
             };
         }
     }
@@ -164,6 +179,17 @@ public sealed interface Holiday permits FixedHoliday, FloatingHoliday, SpecialAn
     static HolidayBuilder builder() {
         return new HolidayBuilder();
     }
+
+    /**
+     * Get the stable id of this holiday: a lowercase, hyphen-separated slug
+     * such as {@code new-years-day}, unique within a {@link HolidayCalendar}.
+     * Unlike the {@link #getName() name}, the id is meant never to change
+     * between releases. See {@link HolidayIds}.
+     *
+     * @return holiday id
+     * @since 2.2.0
+     */
+    String getId();
 
     /**
      * Get the name of this holiday.

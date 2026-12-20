@@ -29,6 +29,7 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
 
@@ -49,6 +50,11 @@ public class HolidayCalendarServiceXASX extends AbstractHolidayCalendarService {
 
     public HolidayCalendarServiceXASX() {
         super(CODE, NAME);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("AU");
     }
 
     @Override

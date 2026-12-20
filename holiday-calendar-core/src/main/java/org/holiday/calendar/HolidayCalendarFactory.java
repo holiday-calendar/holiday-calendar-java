@@ -98,4 +98,33 @@ public class HolidayCalendarFactory {
         return getService(code).dataValidThrough();
     }
 
+    /**
+     * Get descriptive metadata (type, country, sources, data coverage) for the
+     * calendar identified by {@code code}.
+     *
+     * @param code short code identifier of the desired holiday calendar
+     * @return calendar metadata
+     * @throws HolidayCalendarNotFoundException if {@code code} does not match
+     *         any registered service
+     * @since 2.2.0
+     */
+    public CalendarMetadata getMetadata(String code) {
+        return getService(code).getMetadata();
+    }
+
+    /**
+     * Get metadata for every available calendar, sorted by code.
+     *
+     * @return list of calendar metadata
+     * @since 2.2.0
+     */
+    public List<CalendarMetadata> listMetadata() {
+        final Spliterator<HolidayCalendarService> spliterator = serviceLoader.spliterator();
+        return StreamSupport.stream(spliterator, false)
+                .filter(service -> service.getCode() != null)
+                .map(HolidayCalendarService::getMetadata)
+                .sorted(Comparator.comparing(CalendarMetadata::code))
+                .toList();
+    }
+
 }

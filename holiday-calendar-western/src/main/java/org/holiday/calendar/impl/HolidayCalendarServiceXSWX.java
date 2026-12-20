@@ -26,6 +26,7 @@ import org.holiday.calendar.function.DateRolls;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
 
@@ -48,6 +49,11 @@ public class HolidayCalendarServiceXSWX extends AbstractHolidayCalendarService {
 
     public HolidayCalendarServiceXSWX() {
         super(CODE, NAME);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("CH");
     }
 
     @Override
