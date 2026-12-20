@@ -111,16 +111,18 @@ public interface HolidayCalendarService {
         "https://github.com/holiday-calendar/holiday-calendar-java/blob/develop/docs/calendars/";
 
     /**
-     * Get the kind of calendar provided by this service. The default infers it
-     * from the length of {@link #getCode()}: 2 letters national, 3 letters
-     * settlement (currency), 4 letters exchange (MIC).
+     * Get the kind of calendar provided by this service.
+     * {@link AbstractHolidayCalendarService} infers it from the length of the
+     * code (2 letters national, 3 letters settlement/currency, 4 letters
+     * exchange MIC); other implementations must override this method.
      *
      * @return calendar type
-     * @throws IllegalArgumentException if the code is missing or its type cannot be inferred
+     * @throws UnsupportedOperationException if not overridden
      * @since 2.2.0
      */
     default CalendarType getCalendarType() {
-        return CalendarType.fromCode(getCode());
+        throw new UnsupportedOperationException(
+            "Override getCalendarType() or extend AbstractHolidayCalendarService");
     }
 
     /**

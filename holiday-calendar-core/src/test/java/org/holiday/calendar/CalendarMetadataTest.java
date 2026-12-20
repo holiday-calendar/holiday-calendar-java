@@ -70,6 +70,18 @@ public class CalendarMetadataTest {
         assertTrue(m.isDataComplete(3000));
     }
 
+    @Test(expectedExceptions = UnsupportedOperationException.class)
+    public void testPlainServiceMustOverrideCalendarType() {
+        HolidayCalendarService plain = new HolidayCalendarService() {
+            @Override
+            public boolean isProvided(String code) { return false; }
+
+            @Override
+            public HolidayCalendar getHolidayCalendar() { return null; }
+        };
+        plain.getMetadata();
+    }
+
     @Test
     public void testIsDataComplete() {
         CalendarMetadata m = new CalendarMetadata("SA", "Saudi", CalendarType.NATIONAL, "SA",
