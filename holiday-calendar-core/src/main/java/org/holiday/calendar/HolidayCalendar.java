@@ -49,6 +49,8 @@ public class HolidayCalendar {
     public static final Set<DayOfWeek> STANDARD_WEEKEND =
         Collections.unmodifiableSet(new HashSet<>(Arrays.asList(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)));
 
+    private static final String DATE_NOT_NULL = "Argument 'date' cannot be null";
+
     private final String code;
     private final String name;
     private final DateRoll dateRoll;
@@ -213,7 +215,7 @@ public class HolidayCalendar {
      * weekend as defined by this holiday calendar.
      */
     public boolean isWeekend(final Date date, final TimeZone timeZone) {
-        return isWeekend(requireNonNull(date, "Argument 'date' cannot be null").toInstant(),
+        return isWeekend(requireNonNull(date, DATE_NOT_NULL).toInstant(),
                          requireNonNull(timeZone, "Argument 'timeZone' cannot be null").toZoneId());
     }
 
@@ -402,7 +404,7 @@ public class HolidayCalendar {
      * @since 2.2.0
      */
     public boolean isWeekend(final LocalDate date) {
-        return weekendDays.contains(requireNonNull(date, "Argument 'date' cannot be null").getDayOfWeek());
+        return weekendDays.contains(requireNonNull(date, DATE_NOT_NULL).getDayOfWeek());
     }
 
     /**
@@ -416,7 +418,7 @@ public class HolidayCalendar {
      * @since 2.2.0
      */
     public List<HolidayDate> holidaysOn(final LocalDate date) {
-        requireNonNull(date, "Argument 'date' cannot be null");
+        requireNonNull(date, DATE_NOT_NULL);
         // A rolled date may cross a year boundary (e.g. Jan 1 on a Saturday
         // observed on Dec 31 of the previous year), so look at both neighbours.
         final int year = date.getYear();
@@ -465,7 +467,7 @@ public class HolidayCalendar {
      * @since 2.2.0
      */
     public LocalDate nextBusinessDay(final LocalDate date) {
-        return step(requireNonNull(date, "Argument 'date' cannot be null"), 1);
+        return step(requireNonNull(date, DATE_NOT_NULL), 1);
     }
 
     /**
@@ -478,7 +480,7 @@ public class HolidayCalendar {
      * @since 2.2.0
      */
     public LocalDate previousBusinessDay(final LocalDate date) {
-        return step(requireNonNull(date, "Argument 'date' cannot be null"), -1);
+        return step(requireNonNull(date, DATE_NOT_NULL), -1);
     }
 
     /**
@@ -524,7 +526,7 @@ public class HolidayCalendar {
      * @since 2.2.0
      */
     public LocalDate addBusinessDays(final LocalDate date, final int businessDays) {
-        LocalDate result = requireNonNull(date, "Argument 'date' cannot be null");
+        LocalDate result = requireNonNull(date, DATE_NOT_NULL);
         final int direction = Integer.signum(businessDays);
         for (int i = 0; i != businessDays; i += direction) {
             result = step(result, direction);
@@ -545,14 +547,14 @@ public class HolidayCalendar {
     public int businessDaysBetween(final LocalDate startInclusive, final LocalDate endExclusive) {
         requireNonNull(startInclusive, "Argument 'startInclusive' cannot be null");
         requireNonNull(endExclusive, "Argument 'endExclusive' cannot be null");
-        if (endExclusive.isBefore(startInclusive)) {
-            return -businessDaysBetween(endExclusive, startInclusive);
-        }
+        final boolean reversed = endExclusive.isBefore(startInclusive);
+        final LocalDate from = reversed ? endExclusive : startInclusive;
+        final LocalDate to = reversed ? startInclusive : endExclusive;
         int count = 0;
-        for (LocalDate d = startInclusive; d.isBefore(endExclusive); d = d.plusDays(1)) {
+        for (LocalDate d = from; d.isBefore(to); d = d.plusDays(1)) {
             if (isBusinessDay(d)) count++;
         }
-        return count;
+        return reversed ? -count : count;
     }
 
     private LocalDate step(final LocalDate from, final int direction) {

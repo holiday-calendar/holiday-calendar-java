@@ -116,13 +116,11 @@ public interface HolidayCalendarService {
      * settlement (currency), 4 letters exchange (MIC).
      *
      * @return calendar type
-     * @throws IllegalStateException if the code is missing or its type cannot be inferred
+     * @throws IllegalArgumentException if the code is missing or its type cannot be inferred
      * @since 2.2.0
      */
     default CalendarType getCalendarType() {
-        final String code = getCode();
-        if (code == null) throw new IllegalStateException("Service has no code: " + getClass().getName());
-        return CalendarType.fromCode(code);
+        return CalendarType.fromCode(getCode());
     }
 
     /**

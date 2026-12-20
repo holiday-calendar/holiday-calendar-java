@@ -22,6 +22,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -79,8 +80,8 @@ public class BusinessDayAndMetadataIT {
         for (HolidayDate hd : calendar.calculate(year)) {
             assertFalse(calendar.isBusinessDay(hd.getDate()), code + ": " + hd + " reported as business day");
         }
-        LocalDate start = calendar.nextOrSameBusinessDay(LocalDate.of(year, 1, 1));
-        LocalDate end = LocalDate.of(year + 1, 1, 1);
+        LocalDate start = calendar.nextOrSameBusinessDay(LocalDate.of(year, Month.JANUARY, 1));
+        LocalDate end = LocalDate.of(year + 1, Month.JANUARY, 1);
         int count = calendar.businessDaysBetween(start, end);
         assertTrue(count > 200 && count < 262, code + ": implausible business day count " + count);
         LocalDate last = calendar.addBusinessDays(start, count - 1);

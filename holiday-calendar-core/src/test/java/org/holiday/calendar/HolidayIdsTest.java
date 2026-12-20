@@ -58,6 +58,8 @@ public class HolidayIdsTest {
     public void testIsValid() {
         assertTrue(HolidayIds.isValid("a"));
         assertTrue(HolidayIds.isValid("good-friday-2"));
+        assertFalse(HolidayIds.isValid("good-"));
+        assertFalse(HolidayIds.isValid("-"));
         assertFalse(HolidayIds.isValid(null));
         assertFalse(HolidayIds.isValid(""));
         assertFalse(HolidayIds.isValid("Good-Friday"));
@@ -79,9 +81,9 @@ public class HolidayIdsTest {
     @Test
     public void testDerivedIdOnEveryHolidayType() {
         assertEquals(new FixedHoliday("New Year's Day", null, Month.JANUARY, 1).getId(), "new-years-day");
-        assertEquals(new FloatingHoliday("Good Friday", null, y -> LocalDate.of(y, 4, 3)).getId(), "good-friday");
-        assertEquals(new SpecialAnniversary("Coronation", null, LocalDate.of(2023, 5, 8)).getId(), "coronation");
-        assertEquals(new EarlyCloseHoliday("Christmas Eve", null, y -> LocalDate.of(y, 12, 24),
+        assertEquals(new FloatingHoliday("Good Friday", null, y -> LocalDate.of(y, Month.APRIL, 3)).getId(), "good-friday");
+        assertEquals(new SpecialAnniversary("Coronation", null, LocalDate.of(2023, Month.MAY, 8)).getId(), "coronation");
+        assertEquals(new EarlyCloseHoliday("Christmas Eve", null, y -> LocalDate.of(y, Month.DECEMBER, 24),
             LocalTime.of(13, 0), ZoneId.of("America/New_York")).getId(), "christmas-eve-early-close");
     }
 
@@ -90,10 +92,10 @@ public class HolidayIdsTest {
         Holiday h = Holiday.builder().id("old-name").name("New Name").type(Holiday.Type.FIXED)
             .monthDay(Month.MAY, 1).build();
         assertEquals(h.getId(), "old-name");
-        assertEquals(new HolidayDate(h, LocalDate.of(2026, 5, 1)).getId(), "old-name");
+        assertEquals(new HolidayDate(h, LocalDate.of(2026, Month.MAY, 1)).getId(), "old-name");
 
         Holiday e = Holiday.builder().id("xmas-eve").name("Christmas Eve").type(Holiday.Type.EARLY_CLOSE)
-            .observance(y -> LocalDate.of(y, 12, 24)).closeTime(LocalTime.NOON).zoneId(ZoneId.of("UTC")).build();
+            .observance(y -> LocalDate.of(y, Month.DECEMBER, 24)).closeTime(LocalTime.NOON).zoneId(ZoneId.of("UTC")).build();
         assertEquals(e.getId(), "xmas-eve");
     }
 
@@ -104,9 +106,9 @@ public class HolidayIdsTest {
 
     @Test
     public void testIdTakesPartInEquality() {
-        FixedHoliday a = new FixedHoliday(null, "May Day", null, java.time.MonthDay.of(5, 1), true);
-        FixedHoliday b = new FixedHoliday("may-day", "May Day", null, java.time.MonthDay.of(5, 1), true);
-        FixedHoliday c = new FixedHoliday("labour-day", "May Day", null, java.time.MonthDay.of(5, 1), true);
+        FixedHoliday a = new FixedHoliday(null, "May Day", null, java.time.MonthDay.of(Month.MAY, 1), true);
+        FixedHoliday b = new FixedHoliday("may-day", "May Day", null, java.time.MonthDay.of(Month.MAY, 1), true);
+        FixedHoliday c = new FixedHoliday("labour-day", "May Day", null, java.time.MonthDay.of(Month.MAY, 1), true);
         assertEquals(a, b);
         assertEquals(a.hashCode(), b.hashCode());
         assertNotEquals(a, c);

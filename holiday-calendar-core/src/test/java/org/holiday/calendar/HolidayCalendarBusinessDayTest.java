@@ -48,7 +48,7 @@ public class HolidayCalendarBusinessDayTest {
         .holiday(new FixedHoliday("Independence Day", null, Month.JULY, 4))
         .holiday(new FixedHoliday("Christmas Day", null, Month.DECEMBER, 25))
         .holiday(new FixedHoliday("Boxing Day", null, Month.DECEMBER, 26))
-        .holiday(new EarlyCloseHoliday("Christmas Eve", null, y -> LocalDate.of(y, 12, 24),
+        .holiday(new EarlyCloseHoliday("Christmas Eve", null, y -> LocalDate.of(y, Month.DECEMBER, 24),
             LocalTime.of(13, 0), ZoneId.of("UTC")))
         .build();
 

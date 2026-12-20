@@ -42,8 +42,11 @@ import static java.util.Objects.requireNonNull;
  */
 public final class HolidayIds {
 
-    /** Pattern every holiday id must match. */
-    public static final Pattern ID_PATTERN = Pattern.compile("[a-z0-9]+(?:-[a-z0-9]+)*");
+    /**
+     * Format every holiday id must follow: one or more runs of lowercase ASCII
+     * letters and digits, separated by single hyphens.
+     */
+    public static final String ID_FORMAT = "[a-z0-9]+(-[a-z0-9]+)*";
 
     /** Separator between calendar code and holiday id in a qualified id. */
     public static final char QUALIFIER_SEPARATOR = ':';
@@ -86,10 +89,18 @@ public final class HolidayIds {
      * Determine whether the given string is a well-formed holiday id.
      *
      * @param id candidate id
-     * @return {@code true} if {@code id} is non-null and matches {@link #ID_PATTERN}
+     * @return {@code true} if {@code id} is non-null and follows {@link #ID_FORMAT}
      */
     public static boolean isValid(String id) {
-        return id != null && ID_PATTERN.matcher(id).matches();
+        if (id == null || id.isEmpty()) return false;
+        char previous = '-';  // treat start as after a hyphen, so a leading hyphen fails
+        for (int i = 0; i < id.length(); i++) {
+            final char c = id.charAt(i);
+            final boolean alnum = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+            if (!alnum && (c != '-' || previous == '-')) return false;
+            previous = c;
+        }
+        return previous != '-';
     }
 
     /**
@@ -102,7 +113,7 @@ public final class HolidayIds {
     public static String requireValid(String id) {
         if (!isValid(id)) {
             throw new IllegalArgumentException(
-                "Invalid holiday id '" + id + "'; must match " + ID_PATTERN.pattern());
+                "Invalid holiday id '" + id + "'; must match " + ID_FORMAT);
         }
         return id;
     }
