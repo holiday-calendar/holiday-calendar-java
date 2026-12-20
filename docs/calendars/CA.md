@@ -45,3 +45,4 @@ Not applicable — the `CA` national calendar never includes early-close (half-d
 - National Day For Truth and Reconciliation's first-observed date (September 30, 2021) is well-established public record (created by federal legislation in 2021)
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

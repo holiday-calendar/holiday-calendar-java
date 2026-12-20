@@ -33,3 +33,4 @@ Christmas Eve and New Year's Eve are the only two dates where `XSWX` diverges fr
 - [SIX — Trading & Currency Holiday Calendar](https://www.six-group.com/en/market-data/news-tools/trading-currency-holiday-calendar.html) — official primary source for SIX's trading calendar, including the Christmas Eve/New Year's Eve market-only closures
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

@@ -31,9 +31,12 @@ Not applicable — `JPY` carries no `EARLY_CLOSE` entries; the three BOJ closure
 
 **`JPY` is the only calendar in this codebase's APAC module with genuine bank-specific closures layered on top of a national calendar that itself has non-trivial computed logic** (cascade + sandwich), rather than a simple superset of Gregorian dates. Every other sibling pair in this codebase (Singapore's `SG`/`SGD`/`XSES`, China's `CN`/`CNY`) adds its market- or bank-specific content to a comparatively simpler base list.
 
+**The two BOJ Year-Start Holidays share one name, so they carry explicit holiday ids** (`year-start-holiday-jan-2`, `year-start-holiday-jan-3`) rather than the name-derived id, which would otherwise be the same for both (PR #348).
+
 ## Sources
 
 - See [JP.md](./JP.md) — `JPY` inherits the same underlying facts, sources, and closed-issue history for the cascade/sandwich mechanism
 - The BOJ Jan 2/Jan 3/Dec 31 closures and the #133 cascade-interaction history are documented directly in this project's own source comments (`HolidayCalendarServiceJPY.java`); no official Bank of Japan primary-source page was independently captured with a stable citation URL in this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

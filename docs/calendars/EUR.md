@@ -37,3 +37,4 @@ Not applicable — `EUR` carries no `EARLY_CLOSE` entries.
 - [ECB — TARGET2 Calendar](https://www.ecb.europa.eu/paym/target/target2/profuse/calendar/html/index.en.html) — cited directly in `HolidayCalendarServiceEUR`'s own Javadoc; official primary source for TARGET2's 6 annual closure dates and no-roll convention
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

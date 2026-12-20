@@ -37,3 +37,4 @@ Not applicable — Christmas Eve and New Year's Eve are modeled as full `FLOATIN
 - [Deutsche Börse — Trading Calendar Xetra and Frankfurt](https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours) — official trading calendar and hours reference
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

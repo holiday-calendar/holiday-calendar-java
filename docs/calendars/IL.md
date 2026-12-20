@@ -50,3 +50,4 @@ Not applicable — the `IL` national calendar carries no `EARLY_CLOSE` entries. 
 - No official Israeli government (e.g. Ministry of Interior or Knesset) primary source was located as of 2026-08-04 specifically enumerating the 10 statutory national holidays; the holiday list and the Yom Hazikaron/Yom Ha'atzmaut postponement rules are corroborated by the codebase's own algorithmic implementation (Time4J `HebrewCalendar`) rather than an external citation — flagged here rather than omitted, per this project's citation standard
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

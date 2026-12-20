@@ -28,3 +28,4 @@ Covers settlement closure days for the Saudi Central Bank (SAMA) and the Saudi E
 - See [SA.md](./SA.md) — `SAR` inherits the identical underlying facts and sourcing gaps
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

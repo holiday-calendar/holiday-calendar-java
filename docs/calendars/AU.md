@@ -43,3 +43,4 @@ Both Easter Saturday and King's Birthday are retained in this single national li
 - No single official Australian federal government primary source enumerating all state-level public holiday variations was captured with a stable citation URL in this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

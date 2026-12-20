@@ -41,3 +41,4 @@ Not applicable — `AUD` carries no `EARLY_CLOSE` entries.
 - No official Reserve Bank of Australia primary-source page confirming the NSW Bank Holiday's inclusion rationale on the RBA settlement calendar was located in this pass; the first-Monday-in-August NSW Bank Holiday itself is well-established public record
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

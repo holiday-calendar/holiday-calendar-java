@@ -51,3 +51,4 @@
 - [TMX / TSX — Calendar](https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar) — official current trading-calendar page
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
