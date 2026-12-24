@@ -36,6 +36,7 @@ import static java.util.Objects.requireNonNull;
  */
 public final class FixedHoliday implements Holiday {
 
+    private final String id;
     private final String name;
     private final String description;
     private final MonthDay monthDay;
@@ -76,14 +77,32 @@ public final class FixedHoliday implements Holiday {
     }
 
     /**
-     * Canonical constructor.
+     * Construct a new instance with an id derived from the name.
      */
     public FixedHoliday(String name, String description, MonthDay monthDay, boolean rollable) {
+        this(null, name, description, monthDay, rollable);
+    }
+
+    /**
+     * Canonical constructor.
+     *
+     * @param id stable holiday id, or {@code null} to derive one from the name
+     *        (see {@link HolidayIds#fromName(String)})
+     * @since 2.2.0
+     */
+    public FixedHoliday(String id, String name, String description, MonthDay monthDay, boolean rollable) {
+        this.id = HolidayIds.resolve(id, requireNonNull(name, "Argument 'name' cannot be null"));
         this.name = requireNonNull(name, "Argument 'name' cannot be null");
         this.description = Optional.ofNullable(description).orElse("");
         this.monthDay = requireNonNull(monthDay, "Argument 'monthDay' cannot be null");
         this.rollable = rollable;
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getId() { return id; }
 
     @Override
     public String getName() { return name; }
@@ -110,6 +129,7 @@ public final class FixedHoliday implements Holiday {
         if (this == o) return true;
         if (!(o instanceof FixedHoliday that)) return false;
         return rollable == that.rollable
+            && id.equals(that.id)
             && name.equals(that.name)
             && description.equals(that.description)
             && monthDay.equals(that.monthDay);
@@ -117,7 +137,7 @@ public final class FixedHoliday implements Holiday {
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, monthDay, rollable);
+        return Objects.hash(id, name, description, monthDay, rollable);
     }
 
     @Override

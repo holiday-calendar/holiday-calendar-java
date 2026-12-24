@@ -44,3 +44,4 @@ This codebase models `CH` as a single canonical list (the majority-cantonal conv
 - Good Friday's Ticino/Valais exception is corroborated across multiple third-party Swiss holiday aggregators (e.g. tour-switzerland.ch, karpeo.ch); no single official cantons-comparison page was located as of 2026-08-04
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

@@ -30,7 +30,7 @@ public abstract class AbstractHolidayCalendarService implements HolidayCalendarS
     private final String name;
 
     protected AbstractHolidayCalendarService(String code, String name) {
-        this.code = code;
+        this.code = java.util.Objects.requireNonNull(code, "Argument 'code' cannot be null");
         this.name = name;
     }
 
@@ -47,6 +47,19 @@ public abstract class AbstractHolidayCalendarService implements HolidayCalendarS
     @Override
     public String getRegion() {
         return name;
+    }
+
+    /**
+     * Infer the calendar type from the length of the code.
+     *
+     * @return calendar type
+     * @throws IllegalArgumentException if the code is not 2, 3 or 4 characters long
+     * @see CalendarType#fromCode(String)
+     * @since 2.2.0
+     */
+    @Override
+    public CalendarType getCalendarType() {
+        return CalendarType.fromCode(code);
     }
 
 }

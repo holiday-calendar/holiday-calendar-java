@@ -45,3 +45,4 @@ Not applicable — `QA` carries no `EARLY_CLOSE` entries.
 - The `previousThursdayOrFollowingSunday()` roll rule itself and the Islamic New Year / Prophet's Birthday exclusions are documented directly in this project's own source comments (`HolidayCalendarServiceQA.java`, `QatarHolidays.java`); no official Amiri Diwan or QCB primary-source page was independently captured with a stable citation URL in this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

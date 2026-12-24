@@ -55,3 +55,4 @@ Not applicable — `CNY` carries no `EARLY_CLOSE` entries.
 - See [CN.md](./CN.md) for corroboration of the general *tiaoxiu* mechanism from a third-party source
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

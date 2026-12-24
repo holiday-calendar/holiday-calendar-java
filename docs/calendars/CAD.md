@@ -55,3 +55,4 @@ This same `BoxingDayCAD` class is reused verbatim by `XTSE` (see [XTSE.md](./XTS
 - Family Day's 2013 federal-adoption date and the Boxing Day/Christmas collision logic are corroborated by this project's own implementation comments (`HolidayCalendarServiceCAD.java`, `BoxingDayCAD.java`); not independently re-verified against a Bank Act primary text in this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

@@ -59,3 +59,4 @@ This project's `HolidayCalendar` model captures both halves correctly — verifi
 - No single official gov.uk page listing all four historical Jubilee bank holiday dates together was located as of 2026-08-04; individual dates are well-corroborated across the Commons Library and contemporaneous news sources cited above
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

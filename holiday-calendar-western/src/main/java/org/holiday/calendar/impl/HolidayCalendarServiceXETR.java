@@ -27,6 +27,7 @@ import org.holiday.calendar.observance.de.NewYearsEve;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
 
@@ -48,6 +49,11 @@ public class HolidayCalendarServiceXETR extends AbstractHolidayCalendarService {
 
     public HolidayCalendarServiceXETR() {
         super(CODE, NAME);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("DE");
     }
 
     @Override

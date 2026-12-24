@@ -28,3 +28,4 @@ Covers market closure days for Boursa Bahrain and the Central Bank of Bahrain (C
 - See [BH.md](./BH.md) — `BHD` inherits the identical underlying facts and sourcing gaps
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

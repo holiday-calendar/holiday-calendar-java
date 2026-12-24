@@ -27,6 +27,7 @@ import org.holiday.calendar.observance.sg.NewYearsEveEarlyClose;
 
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
@@ -53,6 +54,11 @@ public class HolidayCalendarServiceXSES extends AbstractHolidayCalendarService {
     @Override
     public OptionalInt dataValidThrough() {
         return OptionalInt.of(SingaporeHolidays.DATA_VALID_THROUGH);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("SG");
     }
 
     @Override

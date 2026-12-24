@@ -43,3 +43,4 @@ Juneteenth was signed into federal law on June 17, 2021, and is modeled here as 
 - Juneteenth's 2021 federal-holiday status: signed into law June 17, 2021 (Juneteenth National Independence Day Act) — corroborated across multiple secondary sources; no direct primary citation captured during this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

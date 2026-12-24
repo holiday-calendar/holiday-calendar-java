@@ -18,6 +18,10 @@
 
 package org.holiday.calendar;
 
+import java.net.URI;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
@@ -95,6 +99,75 @@ public interface HolidayCalendarService {
      */
     default OptionalInt dataValidThrough() {
         return OptionalInt.empty();
+    }
+
+    /**
+     * Base URL of the per-calendar reference documents, which list the
+     * primary sources each calendar was checked against.
+     *
+     * @since 2.2.0
+     */
+    String REFERENCE_DOC_BASE_URL =
+        "https://github.com/holiday-calendar/holiday-calendar-java/blob/develop/docs/calendars/";
+
+    /**
+     * Get the kind of calendar provided by this service.
+     * {@link AbstractHolidayCalendarService} infers it from the length of the
+     * code (2 letters national, 3 letters settlement/currency, 4 letters
+     * exchange MIC); other implementations must override this method.
+     *
+     * @return calendar type
+     * @throws UnsupportedOperationException if not overridden
+     * @since 2.2.0
+     */
+    default CalendarType getCalendarType() {
+        throw new UnsupportedOperationException(
+            "Override getCalendarType() or extend AbstractHolidayCalendarService");
+    }
+
+    /**
+     * Get the ISO 3166-1 alpha-2 code of the country this calendar belongs to.
+     * The default derives it from {@link #getCode()}: a national code is used
+     * as is (except {@code UK}, which maps to {@code GB}), and a currency code
+     * gives its first two letters (except {@code EUR}, which is not tied to a
+     * country). Exchange calendars must override this method.
+     *
+     * @return country code, or empty if the calendar is not tied to one country
+     * @since 2.2.0
+     */
+    default Optional<String> getCountryCode() {
+        final String code = getCode();
+        if (code == null) return Optional.empty();
+        final String upper = code.toUpperCase(Locale.ROOT);
+        return switch (getCalendarType()) {
+            case NATIONAL -> Optional.of("UK".equals(upper) ? "GB" : upper);
+            case SETTLEMENT -> "EUR".equals(upper) ? Optional.empty() : Optional.of(upper.substring(0, 2));
+            case EXCHANGE -> Optional.empty();
+        };
+    }
+
+    /**
+     * Get the documents describing where this calendar's rules come from. The
+     * default returns this project's reference page for the calendar, which
+     * in turn cites the official sources.
+     *
+     * @return list of source documents; may be empty
+     * @since 2.2.0
+     */
+    default List<URI> getSources() {
+        final String code = getCode();
+        return code == null ? List.of() : List.of(URI.create(REFERENCE_DOC_BASE_URL + code + ".md"));
+    }
+
+    /**
+     * Get descriptive metadata for the calendar provided by this service.
+     *
+     * @return calendar metadata
+     * @since 2.2.0
+     */
+    default CalendarMetadata getMetadata() {
+        return new CalendarMetadata(getCode(), getRegion(), getCalendarType(),
+            getCountryCode().orElse(null), getSources(), dataValidThrough());
     }
 
 }

@@ -45,6 +45,7 @@ public class HolidayCalendarServiceJPY extends AbstractHolidayCalendarService {
     @Override
     public HolidayCalendar getHolidayCalendar() {
         final Holiday yearStartJan2 = Holiday.builder()
+                .id("year-start-holiday-jan-2")
                 .name("Year-Start Holiday")
                 .description("Bank of Japan operational closure — January 2")
                 .type(Holiday.Type.FIXED)
@@ -52,6 +53,7 @@ public class HolidayCalendarServiceJPY extends AbstractHolidayCalendarService {
                 .monthDay(Month.JANUARY, 2)
                 .build();
         final Holiday yearStartJan3 = Holiday.builder()
+                .id("year-start-holiday-jan-3")
                 .name("Year-Start Holiday")
                 .description("Bank of Japan operational closure — January 3")
                 .type(Holiday.Type.FIXED)

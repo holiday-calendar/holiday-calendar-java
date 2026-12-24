@@ -30,6 +30,7 @@ import java.time.Month;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
 
@@ -61,6 +62,11 @@ public class HolidayCalendarServiceXTSE extends AbstractHolidayCalendarService {
 
     public HolidayCalendarServiceXTSE() {
         super(CODE, NAME);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("CA");
     }
 
     @Override

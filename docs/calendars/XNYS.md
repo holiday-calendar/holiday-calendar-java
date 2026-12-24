@@ -49,3 +49,4 @@ The July 3rd and Christmas Eve early closes share a common suppression pattern â
 - Early-close times (13:00 ET) and suppression conditions match this project's existing implementation comments; not independently re-verified against an official NYSE circular in this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

@@ -37,6 +37,7 @@ import static java.util.Objects.requireNonNull;
  */
 public final class FloatingHoliday implements Holiday {
 
+    private final String id;
     private final String name;
     private final String description;
     private final Observance observance;
@@ -46,6 +47,18 @@ public final class FloatingHoliday implements Holiday {
      * Construct a new instance with explicit rollable control.
      */
     public FloatingHoliday(String name, String description, Observance observance, boolean rollable) {
+        this(null, name, description, observance, rollable);
+    }
+
+    /**
+     * Canonical constructor.
+     *
+     * @param id stable holiday id, or {@code null} to derive one from the name
+     *        (see {@link HolidayIds#fromName(String)})
+     * @since 2.2.0
+     */
+    public FloatingHoliday(String id, String name, String description, Observance observance, boolean rollable) {
+        this.id = HolidayIds.resolve(id, requireNonNull(name, "Argument 'name' cannot be null"));
         this.name = requireNonNull(name, "Argument 'name' cannot be null");
         this.description = Optional.ofNullable(description).orElse("");
         this.observance = requireNonNull(observance, "Argument 'observance' cannot be null");
@@ -58,6 +71,12 @@ public final class FloatingHoliday implements Holiday {
     public FloatingHoliday(String name, String description, Observance observance) {
         this(name, description, observance, true);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getId() { return id; }
 
     @Override
     public String getName() { return name; }
@@ -80,6 +99,7 @@ public final class FloatingHoliday implements Holiday {
         if (this == o) return true;
         if (!(o instanceof FloatingHoliday that)) return false;
         return rollable == that.rollable
+            && id.equals(that.id)
             && name.equals(that.name)
             && description.equals(that.description)
             && observance.equals(that.observance);
@@ -87,7 +107,7 @@ public final class FloatingHoliday implements Holiday {
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, description, observance, rollable);
+        return Objects.hash(id, name, description, observance, rollable);
     }
 
     @Override

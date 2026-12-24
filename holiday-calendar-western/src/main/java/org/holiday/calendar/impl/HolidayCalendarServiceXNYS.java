@@ -30,6 +30,7 @@ import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.time.Month;
 import java.time.ZoneId;
+import java.util.Optional;
 
 /**
  * Service for provision of the New York Stock Exchange (NYSE) trading holiday
@@ -48,6 +49,11 @@ public class HolidayCalendarServiceXNYS extends AbstractHolidayCalendarService {
 
     public HolidayCalendarServiceXNYS() {
         super(CODE, NAME);
+    }
+
+    @Override
+    public Optional<String> getCountryCode() {
+        return Optional.of("US");
     }
 
     @Override

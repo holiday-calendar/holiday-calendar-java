@@ -39,6 +39,14 @@ public record HolidayDate(Holiday holiday, LocalDate date) {
     /** Backward-compatible accessor. */
     public Holiday getHoliday() { return holiday; }
 
+    /**
+     * Convenience accessor for the {@link Holiday#getId() id} of the holiday.
+     *
+     * @return holiday id
+     * @since 2.2.0
+     */
+    public String getId() { return holiday.getId(); }
+
     /** Backward-compatible accessor. */
     public LocalDate getDate() { return date; }
 

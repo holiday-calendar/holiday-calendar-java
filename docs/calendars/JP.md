@@ -60,3 +60,4 @@ Not applicable — the `JP` national calendar never includes early-close (half-d
 - The closed-issue history (#125, #126, #127, #132, #133) driving this implementation is this project's own GitHub history, not an external source — cited here because it's directly discoverable evidence of why the code looks the way it does
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

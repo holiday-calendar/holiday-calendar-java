@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Business day API on `HolidayCalendar`: `isBusinessDay`, `isHoliday`, `holidaysOn`, `isWeekend(LocalDate)`, `nextBusinessDay`, `previousBusinessDay`, `nextOrSameBusinessDay`, `previousOrSameBusinessDay`, `addBusinessDays` and `businessDaysBetween`. Holidays count on their observed (rolled) date; early-close days count as business days
+- Stable holiday ids: `Holiday.getId()` (and `HolidayDate.getId()`), a lowercase slug derived from the name (e.g. `new-years-day`) unless set with `Holiday.builder().id(...)`. Early closes get an `-early-close` suffix. New `HolidayIds` utility for deriving, validating and calendar-qualifying ids (`US:new-years-day`). Ids are unique within every shipped calendar; `JPY`'s two Year-Start Holidays get explicit ids `year-start-holiday-jan-2` / `-jan-3`
+- Calendar metadata: `CalendarMetadata` record and `CalendarType` enum (`NATIONAL`, `SETTLEMENT`, `EXCHANGE`); `HolidayCalendarService.getMetadata()`, `getCalendarType()`, `getCountryCode()`, `getSources()`; `HolidayCalendarFactory.getMetadata(code)` and `listMetadata()`
+
+### Changed
+
+- `EarlyCloseHoliday` record gains a leading `id` component. The existing 5-argument constructor is kept, but record deconstruction patterns over `EarlyCloseHoliday` need the extra component
+- Holiday `equals`/`hashCode` now include the id (no effect unless an explicit id differs from the derived one)
+- `AbstractHolidayCalendarService` now rejects a null code. Services that implement `HolidayCalendarService` directly (without the abstract base class) must override `getCalendarType()` before `getMetadata()` can be used
+
 ## [2.1.0] - 2026-08-07
 
 > **Breaking changes** — see [MIGRATION.md](MIGRATION.md) for the full upgrade guide from v1.4.0.

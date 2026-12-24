@@ -29,3 +29,4 @@ Not applicable — `EGP` carries no `EARLY_CLOSE` entries.
 - See [EG.md](./EG.md) for sourcing on the shared holidays
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->

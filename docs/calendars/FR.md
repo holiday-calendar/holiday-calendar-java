@@ -43,3 +43,4 @@ Not applicable — the `FR` national calendar never includes early-close (half-d
 - The Alsace-Moselle regional exception (mentioned in Notes of Interest) is well-known public information but was not independently re-verified via primary source in this pass
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
+<!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
