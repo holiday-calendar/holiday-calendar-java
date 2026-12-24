@@ -77,13 +77,14 @@ public record EarlyCloseHoliday(String id, String name, String description, Obse
      *        which keeps it distinct from a full closure with the same name
      * @since 2.2.0
      */
-    public EarlyCloseHoliday {
-        requireNonNull(name, "Argument 'name' cannot be null");
-        id = id != null ? HolidayIds.requireValid(id) : HolidayIds.fromName(name) + ID_SUFFIX;
-        description = Optional.ofNullable(description).orElse("");
-        requireNonNull(observance, "Argument 'observance' cannot be null");
-        requireNonNull(closeTime, "Argument 'closeTime' cannot be null");
-        requireNonNull(zoneId, "Argument 'zoneId' cannot be null");
+    public EarlyCloseHoliday(String id, String name, String description, Observance observance,
+                             LocalTime closeTime, ZoneId zoneId) {
+        this.name = requireNonNull(name, "Argument 'name' cannot be null");
+        this.id = id != null ? HolidayIds.requireValid(id) : HolidayIds.fromName(name) + ID_SUFFIX;
+        this.description = Optional.ofNullable(description).orElse("");
+        this.observance = requireNonNull(observance, "Argument 'observance' cannot be null");
+        this.closeTime = requireNonNull(closeTime, "Argument 'closeTime' cannot be null");
+        this.zoneId = requireNonNull(zoneId, "Argument 'zoneId' cannot be null");
     }
 
     /**

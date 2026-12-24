@@ -47,12 +47,22 @@ public record CalendarMetadata(String code,
                                List<URI> sources,
                                OptionalInt dataValidThrough) {
 
-    public CalendarMetadata {
-        requireNonNull(code, "Argument 'code' cannot be null");
-        requireNonNull(name, "Argument 'name' cannot be null");
-        requireNonNull(type, "Argument 'type' cannot be null");
-        sources = sources == null ? List.of() : List.copyOf(sources);
-        dataValidThrough = dataValidThrough == null ? OptionalInt.empty() : dataValidThrough;
+    /**
+     * Canonical constructor. A {@code null} {@code sources} becomes an empty
+     * list and a {@code null} {@code dataValidThrough} becomes empty.
+     */
+    public CalendarMetadata(String code,
+                            String name,
+                            CalendarType type,
+                            String countryCode,
+                            List<URI> sources,
+                            OptionalInt dataValidThrough) {
+        this.code = requireNonNull(code, "Argument 'code' cannot be null");
+        this.name = requireNonNull(name, "Argument 'name' cannot be null");
+        this.type = requireNonNull(type, "Argument 'type' cannot be null");
+        this.countryCode = countryCode;
+        this.sources = sources == null ? List.of() : List.copyOf(sources);
+        this.dataValidThrough = dataValidThrough == null ? OptionalInt.empty() : dataValidThrough;
     }
 
     /**
