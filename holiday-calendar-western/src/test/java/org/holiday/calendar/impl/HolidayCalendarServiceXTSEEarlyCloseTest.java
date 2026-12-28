@@ -47,9 +47,9 @@ public class HolidayCalendarServiceXTSEEarlyCloseTest {
     private static final LocalTime EXPECTED_CLOSE_TIME = LocalTime.of(13, 0);
     private static final ZoneId EXPECTED_ZONE = ZoneId.of("America/Toronto");
 
-    // 13 full-day holidays registered in HolidayCalendarServiceXTSE; Christmas Eve is the
-    // only EARLY_CLOSE holiday and is excluded by calculate(), so calculate() sees 13.
-    private static final int FULL_DAY_HOLIDAY_COUNT = 13;
+    // 10 full-day holidays registered in HolidayCalendarServiceXTSE; Christmas Eve is the
+    // only EARLY_CLOSE holiday and is excluded by calculate(), so calculate() sees 10.
+    private static final int FULL_DAY_HOLIDAY_COUNT = 10;
 
     private final HolidayCalendarServiceXTSE service = new HolidayCalendarServiceXTSE();
 

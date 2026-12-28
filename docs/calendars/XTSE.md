@@ -2,14 +2,14 @@
 
 - **Standard:** ISO 10383 MIC `XTSE`
 - **Category:** Market/Exchange
-- **Sibling calendars:** [CA](./CA.md) (national), [CAD](./CAD.md) (Bank of Canada/Lynx) — `XTSE` shares its 10 base holidays with `CA` via the `CanadaHolidays` factory, then adds National Day For Truth and Reconciliation, a Christmas Eve early close, Christmas Day, and a collision-aware Boxing Day. `XTSE` and `CAD` use the same weekend roll direction (always forward) and the same `BoxingDayCAD` observance class.
+- **Sibling calendars:** [CA](./CA.md) (national), [CAD](./CAD.md) (Bank of Canada/Lynx) — `XTSE` takes 8 of the 10 holidays in the `CanadaHolidays` factory shared with `CA` (it drops Easter Monday and Remembrance Day), then adds a Christmas Eve early close, Christmas Day, and a collision-aware Boxing Day. `XTSE` and `CAD` use the same weekend roll direction (always forward) and the same `BoxingDayCAD` observance class.
 - **Service class:** `HolidayCalendarServiceXTSE` (`org.holiday.calendar.impl`, module `org.holiday.calendar.western`)
 
 ## Weekend & Date Roll
 
 - **Weekend days:** Saturday+Sunday
 - **Roll strategy:** `DateRolls.followingMonday()` — verified against TMX Group's official Holiday Operating Schedule (2016, 2021, and 2017 Canada Day schedules): a statutory holiday falling on Saturday or Sunday rolls **forward** to the next available business day, never backward
-- **Rollability exceptions:** all `FLOATING` base holidays (Family Day, Good Friday, Easter Monday, Victoria Day, Civic Holiday, Labour Day, Thanksgiving Day) are `rollable(false)` — weekday-anchored. National Day For Truth and Reconciliation is `rollable(false)` here (contrast with `CA`, where it's `rollable(true)`). Boxing Day is `rollable(false)` — its substitution is handled entirely by its own `BoxingDayCAD` observance, not the generic roll mechanism.
+- **Rollability exceptions:** all `FLOATING` base holidays (Family Day, Good Friday, Victoria Day, Civic Holiday, Labour Day, Thanksgiving Day) are `rollable(false)` — weekday-anchored. Boxing Day is `rollable(false)` — its substitution is handled entirely by its own `BoxingDayCAD` observance, not the generic roll mechanism.
 
 ## Holidays
 
@@ -18,14 +18,11 @@
 | New Year's Day | FIXED | — | Yes | |
 | Family Day | FLOATING | — | No | |
 | Good Friday | FLOATING | — | No | |
-| Easter Monday | FLOATING | — | No | |
 | Victoria Day | FLOATING | — | No | |
 | Canada Day | FIXED | — | Yes | July 1 |
 | Civic Holiday | FLOATING | — | No | |
 | Labour Day | FLOATING | — | No | |
 | Thanksgiving Day | FLOATING | — | No | |
-| Remembrance Day | FIXED | — | Yes | November 11 |
-| National Day For Truth and Reconciliation | FIXED | — | No | Note: `rollable(false)` here, vs. `rollable(true)` on `CA` — see [CA.md](./CA.md) |
 | Christmas Day | FIXED | — | Yes | |
 | Boxing Day | FLOATING | — | No | Computed via `BoxingDayCAD`; collision-aware with Christmas Day — see Notes of Interest |
 
@@ -43,12 +40,12 @@
 
 **Christmas Eve early close is keyed directly off Dec 24's own day of week**, unlike NYSE's equivalent (see [XNYS.md](./XNYS.md)), which is keyed off Dec 25's day of week instead — two different suppression mechanisms for a similar-looking early close.
 
-**National Day For Truth and Reconciliation's rollability differs from `CA`.** On `XTSE` it is `rollable(false)`; on the national `CA` calendar (and on `CAD`) it's `rollable(true)`. This wasn't independently corroborated against an external primary source in this pass — flagged as a fact worth double-checking if precision here matters for a downstream use case, since it appears to be a genuine cross-calendar inconsistency rather than a documented convention difference.
+**TSX is open on Easter Monday, the National Day For Truth and Reconciliation and Remembrance Day.** All three are on `CA`, but the TSX trading calendar lists no closure for any of them in 2026 or 2027, so `XTSE` omits them (#357). Its 2026 and 2027 full-day closures match that page.
 
 ## Sources
 
 - TMX Group Holiday Operating Schedule press releases (2016, 2021, 2017 Canada Day) — cited in the implementation's own Javadoc as the verification basis for the forward-only roll rule; not independently re-fetched in this pass, but corroborated generally via [TMX Group Holiday Operating Schedule (Nasdaq mirror, 2025)](https://www.nasdaq.com/press-release/tmx-group-holiday-operating-schedule-2025-12-03) and the 2021 Christmas/Boxing/New Year's roll matching [contemporaneous press coverage](https://www.newswire.ca/news-releases/tmx-group-holiday-operating-schedule-846437582.html)
-- [TMX / TSX — Calendar](https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar) — official current trading-calendar page
+- [TMX / TSX — Calendar](https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar) — official current trading-calendar page; 2026 and 2027 closures and the December 24 early close checked against it for #357
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
 <!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
