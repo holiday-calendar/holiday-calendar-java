@@ -38,12 +38,15 @@ import java.util.List;
  * and Xetra/Frankfurt is closed on all of them, so the full list is shared
  * verbatim — only {@code XETR} adds the Christmas Eve/New Year's Eve
  * market-only closures on top.
+ *
+ * <p>The {@code rollable} argument applies to the fixed-date holidays:
+ * {@code DE} has no substitute day, so it passes {@code false}.
  */
 class DeHolidays {
 
     private DeHolidays() {}
 
-    static List<Holiday> baseHolidays() {
+    static List<Holiday> baseHolidays(boolean rollable) {
         final EasterObservance easter = new WesternEaster();
 
         return List.of(
@@ -51,7 +54,7 @@ class DeHolidays {
                     .name("New Year's Day")
                     .description("First day of new year in the Common Era (CE)")
                     .type(Holiday.Type.FIXED)
-                    .rollable(true)
+                    .rollable(rollable)
                     .monthDay(Month.JANUARY, 1)
                     .build(),
             Holiday.builder()
@@ -72,7 +75,7 @@ class DeHolidays {
                     .name("Labour Day")
                     .description("International Workers' Day")
                     .type(Holiday.Type.FIXED)
-                    .rollable(true)
+                    .rollable(rollable)
                     .monthDay(Month.MAY, 1)
                     .build(),
             Holiday.builder()
@@ -93,21 +96,21 @@ class DeHolidays {
                     .name("German Unity Day")
                     .description("German Unity Day")
                     .type(Holiday.Type.FIXED)
-                    .rollable(true)
+                    .rollable(rollable)
                     .monthDay(Month.OCTOBER, 3)
                     .build(),
             Holiday.builder()
                     .name("Christmas Day")
                     .description("Celebration of traditional Christmas holiday")
                     .type(Holiday.Type.FIXED)
-                    .rollable(true)
+                    .rollable(rollable)
                     .monthDay(Month.DECEMBER, 25)
                     .build(),
             Holiday.builder()
                     .name("Boxing Day")
                     .description("Day after Christmas")
                     .type(Holiday.Type.FIXED)
-                    .rollable(true)
+                    .rollable(rollable)
                     .monthDay(Month.DECEMBER, 26)
                     .build()
         );
