@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Holiday `equals`/`hashCode` now include the id (no effect unless an explicit id differs from the derived one)
 - `AbstractHolidayCalendarService` now rejects a null code. Services that implement `HolidayCalendarService` directly (without the abstract base class) must override `getCalendarType()` before `getMetadata()` can be used
 
+### Fixed
+
+- `XTSE` no longer marks the Toronto Stock Exchange closed on Easter Monday, the National Day for Truth and Reconciliation and Remembrance Day, on which it is open (#357)
+
 ## [2.1.0] - 2026-08-07
 
 > **Breaking changes** — see [MIGRATION.md](MIGRATION.md) for the full upgrade guide from v1.4.0.
