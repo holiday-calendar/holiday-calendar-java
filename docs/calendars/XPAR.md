@@ -8,7 +8,7 @@
 ## Weekend & Date Roll
 
 - **Weekend days:** Saturday+Sunday
-- **Roll strategy:** `DateRolls.previousFridayOrFollowingMonday()` — same as `FR`
+- **Roll strategy:** `DateRolls.previousFridayOrFollowingMonday()` — differs from `FR`, which uses `DateRolls.noRoll()`, so the shared holidays can resolve to different dates on the two calendars when they fall on a weekend
 - **Rollability exceptions:** Easter Monday, Whit Monday, and Good Friday are `rollable(false)` (inherited/weekday-anchored). Christmas Eve and New Year's Eve early closes are `rollable(false)` by design — see Notes of Interest. All other `FIXED` holidays are `rollable(true)`.
 
 ## Holidays
