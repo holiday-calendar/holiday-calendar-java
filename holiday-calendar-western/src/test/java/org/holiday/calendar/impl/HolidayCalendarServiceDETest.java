@@ -52,20 +52,36 @@ public class HolidayCalendarServiceDETest extends AbstractHolidayCalendarService
     @DataProvider
     @Override
     Iterator<Object[]> expectedHolidayOccurrences() {
-        // Christmas Day 2021: Dec 25 is Saturday -> rolls to Friday Dec 24
-        final Object[] christmas21 = {2021, "Christmas Day", LocalDate.of(2021, Month.DECEMBER, 24)};
-        // Christmas Day 2022: Dec 25 is Sunday -> rolls to Monday Dec 26
-        final Object[] christmas22 = {2022, "Christmas Day", LocalDate.of(2022, Month.DECEMBER, 26)};
-        // Christmas Day 2023: Dec 25 is Monday -> no roll
+        // Germany has no substitute day: weekend holidays stay on their own date (#358)
+        // Christmas Day 2021: Saturday
+        final Object[] christmas21 = {2021, "Christmas Day", LocalDate.of(2021, Month.DECEMBER, 25)};
+        // Christmas Day 2022: Sunday
+        final Object[] christmas22 = {2022, "Christmas Day", LocalDate.of(2022, Month.DECEMBER, 25)};
+        // Christmas Day 2023: Monday
         final Object[] christmas23 = {2023, "Christmas Day", LocalDate.of(2023, Month.DECEMBER, 25)};
-        // Boxing Day 2021: Dec 26 is Sunday -> rolls to Monday Dec 27
-        final Object[] boxingDay21 = {2021, "Boxing Day", LocalDate.of(2021, Month.DECEMBER, 27)};
-        // Boxing Day 2022: Dec 26 is Monday -> no roll
+        // Christmas Day 2027: Saturday
+        final Object[] christmas27 = {2027, "Christmas Day", LocalDate.of(2027, Month.DECEMBER, 25)};
+        // Boxing Day 2021: Sunday
+        final Object[] boxingDay21 = {2021, "Boxing Day", LocalDate.of(2021, Month.DECEMBER, 26)};
+        // Boxing Day 2022: Monday
         final Object[] boxingDay22 = {2022, "Boxing Day", LocalDate.of(2022, Month.DECEMBER, 26)};
-        // Boxing Day 2023: Dec 26 is Tuesday -> no roll
+        // Boxing Day 2023: Tuesday
         final Object[] boxingDay23 = {2023, "Boxing Day", LocalDate.of(2023, Month.DECEMBER, 26)};
-        return Arrays.asList(christmas21, christmas22, christmas23,
-                             boxingDay21, boxingDay22, boxingDay23).listIterator();
+        // Boxing Day 2026: Saturday
+        final Object[] boxingDay26 = {2026, "Boxing Day", LocalDate.of(2026, Month.DECEMBER, 26)};
+        // Boxing Day 2027: Sunday
+        final Object[] boxingDay27 = {2027, "Boxing Day", LocalDate.of(2027, Month.DECEMBER, 26)};
+        // German Unity Day 2026: Saturday; 2027: Sunday
+        final Object[] unityDay26 = {2026, "German Unity Day", LocalDate.of(2026, Month.OCTOBER, 3)};
+        final Object[] unityDay27 = {2027, "German Unity Day", LocalDate.of(2027, Month.OCTOBER, 3)};
+        // Labour Day 2027: Saturday
+        final Object[] labourDay27 = {2027, "Labour Day", LocalDate.of(2027, Month.MAY, 1)};
+        // New Year's Day 2022: Saturday; 2023: Sunday
+        final Object[] newYear22 = {2022, "New Year's Day", LocalDate.of(2022, Month.JANUARY, 1)};
+        final Object[] newYear23 = {2023, "New Year's Day", LocalDate.of(2023, Month.JANUARY, 1)};
+        return Arrays.asList(christmas21, christmas22, christmas23, christmas27,
+                             boxingDay21, boxingDay22, boxingDay23, boxingDay26, boxingDay27,
+                             unityDay26, unityDay27, labourDay27, newYear22, newYear23).listIterator();
     }
 
     @Test
@@ -81,6 +97,14 @@ public class HolidayCalendarServiceDETest extends AbstractHolidayCalendarService
             assertFalse(actualNames.contains("New Year's Eve"),
                     "New Year's Eve must not appear in calculate(" + year + ") — moved to XETR");
         }
+    }
+
+    @Test
+    public void testNoHolidayIsRollable() {
+        // A merged calendar applies another calendar's date roll to rollable holidays
+        factory.getService(CODE).getHolidayCalendar().calculate(2027)
+                .forEach(hd -> assertFalse(hd.getHoliday().isRollable(),
+                        hd.getHoliday().getName() + " must not be rollable"));
     }
 
 }
