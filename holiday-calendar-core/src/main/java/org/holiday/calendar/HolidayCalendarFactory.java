@@ -21,17 +21,32 @@ package org.holiday.calendar;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.StreamSupport;
-import java.util.OptionalInt;
 
 /**
  * Factory for creation of {@link HolidayCalendar} objects.
+ *
+ * <p>Registered {@link HolidayCalendarService} providers are loaded once, when
+ * the factory is constructed, using the context class loader of the
+ * constructing thread.
+ *
+ * <p><strong>Thread safety:</strong> a factory is safe for use by multiple
+ * threads, so one instance may be shared by an application. The
+ * {@link HolidayCalendar} objects provided by this library are immutable and
+ * thread-safe too. A custom {@code HolidayCalendarService} must be safe to call
+ * from several threads, and so must any custom
+ * {@link org.holiday.calendar.function.Observance} or
+ * {@link org.holiday.calendar.function.DateRoll} used by its calendar.
  *
  * @author <a href="mailto:dave@holiday-calendar.org">Dave Joyce</a>
  */
 public class HolidayCalendarFactory {
 
-    private final ServiceLoader<HolidayCalendarService> serviceLoader = ServiceLoader.load(HolidayCalendarService.class, Thread.currentThread().getContextClassLoader());
+    // ServiceLoader is not thread-safe, so it is read only here, during construction
+    private final List<HolidayCalendarService> services = ServiceLoader
+            .load(HolidayCalendarService.class, Thread.currentThread().getContextClassLoader())
+            .stream()
+            .map(ServiceLoader.Provider::get)
+            .toList();
     private final Map<String, HolidayCalendar> cache = new ConcurrentHashMap<>();
 
     /**
@@ -56,8 +71,7 @@ public class HolidayCalendarFactory {
      *         holiday calendar service
      */
     public HolidayCalendarService getService(String code) {
-        final Spliterator<HolidayCalendarService> spliterator = serviceLoader.spliterator();
-        return StreamSupport.stream(spliterator, false)
+        return services.stream()
                 .filter(service -> service.isProvided(code))
                 .findFirst()
                 .orElseThrow(() -> new HolidayCalendarNotFoundException(code, listAvailableCodes()));
@@ -69,8 +83,7 @@ public class HolidayCalendarFactory {
      * @return sorted list of available calendar codes
      */
     public List<String> listAvailableCodes() {
-        final Spliterator<HolidayCalendarService> spliterator = serviceLoader.spliterator();
-        return StreamSupport.stream(spliterator, false)
+        return services.stream()
                 .map(HolidayCalendarService::getCode)
                 .filter(Objects::nonNull)
                 .sorted()
@@ -119,8 +132,7 @@ public class HolidayCalendarFactory {
      * @since 2.2.0
      */
     public List<CalendarMetadata> listMetadata() {
-        final Spliterator<HolidayCalendarService> spliterator = serviceLoader.spliterator();
-        return StreamSupport.stream(spliterator, false)
+        return services.stream()
                 .filter(service -> service.getCode() != null)
                 .map(HolidayCalendarService::getMetadata)
                 .sorted(Comparator.comparing(CalendarMetadata::code))
