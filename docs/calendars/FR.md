@@ -8,8 +8,8 @@
 ## Weekend & Date Roll
 
 - **Weekend days:** Saturday+Sunday
-- **Roll strategy:** `DateRolls.previousFridayOrFollowingMonday()`
-- **Rollability exceptions:** Easter Monday, Ascension Day, and Whit Monday are `rollable(false)` (weekday-anchored). All 8 `FIXED` holidays are `rollable(true)`.
+- **Roll strategy:** `DateRolls.noRoll()` — a holiday falling on a Saturday or Sunday stays on that date; France grants no substitute day
+- **Rollability flags:** The 8 `FIXED` holidays are still marked `rollable(true)` in the `FrHolidays` factory shared with `XPAR`, but `FR`'s no-op roll strategy leaves them on their natural dates. Easter Monday, Ascension Day, and Whit Monday are `rollable(false)` (weekday-anchored). Merging `FR` with a calendar that rolls applies that calendar's roll to the `rollable(true)` holidays.
 
 ## Holidays
 
@@ -39,6 +39,8 @@ Not applicable — the `FR` national calendar never includes early-close (half-d
 
 ## Sources
 
+- [Service-public.fr, "Jours fériés et ponts dans le secteur privé" (F2405)](https://www.service-public.gouv.fr/particuliers/vosdroits/F2405) — a public holiday falling on a usually non-worked day, such as a Sunday, gives no right to an extra day off; collective agreements may be more favourable
+- [Service-public.fr, "Jours fériés dans la fonction publique" (F1251)](https://www.service-public.gouv.fr/particuliers/vosdroits/F1251) — public-sector staff likewise get no extra day or compensation
 - No single official French government (service-public.fr or legifrance.gouv.fr) primary source was captured with a stable citation URL enumerating exactly these 11 dates in this pass; the "jours fériés" list is well-established public record under French labor law (Code du travail, Article L3133-1) and not independently disputed across sources checked
 - The Alsace-Moselle regional exception (mentioned in Notes of Interest) is well-known public information but was not independently re-verified via primary source in this pass
 
