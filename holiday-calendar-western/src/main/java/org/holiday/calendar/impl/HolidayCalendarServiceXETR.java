@@ -75,7 +75,7 @@ public class HolidayCalendarServiceXETR extends AbstractHolidayCalendarService {
                 .observance(new NewYearsEve())
                 .build();
 
-        final List<Holiday> holidays = new ArrayList<>(DeHolidays.baseHolidays());
+        final List<Holiday> holidays = new ArrayList<>(DeHolidays.baseHolidays(true));
         holidays.add(christmasEve);
         holidays.add(newYearsEve);
 

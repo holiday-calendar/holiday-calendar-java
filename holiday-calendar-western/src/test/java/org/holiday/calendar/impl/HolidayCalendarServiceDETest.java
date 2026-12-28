@@ -99,4 +99,12 @@ public class HolidayCalendarServiceDETest extends AbstractHolidayCalendarService
         }
     }
 
+    @Test
+    public void testNoHolidayIsRollable() {
+        // A merged calendar applies another calendar's date roll to rollable holidays
+        factory.getService(CODE).getHolidayCalendar().calculate(2027)
+                .forEach(hd -> assertFalse(hd.getHoliday().isRollable(),
+                        hd.getHoliday().getName() + " must not be rollable"));
+    }
+
 }

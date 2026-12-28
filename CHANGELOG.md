@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Behavior change:** `FR` no longer moves weekend holidays to Friday or Monday; France grants no substitute day, so New Year's Day, Labour Day, Victory in Europe Day, Bastille Day, Assumption Day, All Saints' Day, Armistice Day and Christmas Day are reported on their natural dates, including Saturdays and Sundays. `XPAR` is unchanged (#341)
 - `USD` no longer moves a Saturday holiday to the preceding Friday, because Federal Reserve Banks are open that day. The holiday is now reported on the Saturday and the Friday is a business day; Sunday holidays still move to Monday (#351)
 - `XTSE` no longer marks the Toronto Stock Exchange closed on Easter Monday, the National Day for Truth and Reconciliation and Remembrance Day, on which it is open (#357)
-- Germany (`DE`) no longer moves holidays that fall on a weekend to Friday or Monday: Germany has no substitute day, so they stay on their own date (#358)
+- Germany (`DE`) no longer moves holidays that fall on a weekend to Friday or Monday: Germany has no substitute day, so they stay on their own date. `DE` holidays are also no longer flagged rollable, so merging `DE` with a calendar that rolls does not move them (#358)
 
 ## [2.1.0] - 2026-08-07
 

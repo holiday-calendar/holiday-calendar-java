@@ -9,21 +9,21 @@
 
 - **Weekend days:** Saturday+Sunday
 - **Roll strategy:** `DateRolls.noRoll()`. Germany has no substitute day: a holiday that falls on a weekend stays on its own date and is not made up on a weekday (see Sources).
-- **Rollability exceptions:** Good Friday, Easter Monday, Ascension Day, and Whit Monday are `rollable(false)` (weekday-anchored). All `FIXED` holidays (New Year's Day, Labour Day, German Unity Day, Christmas Day, Boxing Day) are flagged `rollable(true)` in the `DeHolidays` list shared with `XETR`, but the flag has no effect on `DE` because its roll strategy never moves a date.
+- **Rollability:** no `DE` holiday is rollable, so merging `DE` with a calendar that rolls doesn't move its holidays. In the `DeHolidays` list shared with `XETR`, the fixed-date holidays stay rollable for `XETR` only.
 
 ## Holidays
 
 | Name | Type | First Year | Rollable | Notes |
 |------|------|-----------|----------|-------|
-| New Year's Day | FIXED | — | Yes | |
+| New Year's Day | FIXED | — | No | |
 | Good Friday | FLOATING | — | No | |
 | Easter Monday | FLOATING | — | No | |
-| Labour Day | FIXED | — | Yes | May 1 |
+| Labour Day | FIXED | — | No | May 1 |
 | Ascension Day | FLOATING | — | No | 39 days after Easter Sunday |
 | Whit Monday | FLOATING | — | No | |
-| German Unity Day | FIXED | — | Yes | October 3 |
-| Christmas Day | FIXED | — | Yes | |
-| Boxing Day | FIXED | — | Yes | |
+| German Unity Day | FIXED | — | No | October 3 |
+| Christmas Day | FIXED | — | No | |
+| Boxing Day | FIXED | — | No | |
 
 These are exactly Germany's 9 official nationwide (bundesweite) public holidays — no regional/state (Länder) holidays are included.
 

@@ -53,7 +53,7 @@ public class HolidayCalendarServiceDE extends AbstractHolidayCalendarService {
                 .name(NAME)
                 .dateRoll(DateRolls.noRoll())
                 .weekendDays(STANDARD_WEEKEND)
-                .holidays(DeHolidays.baseHolidays())
+                .holidays(DeHolidays.baseHolidays(false))
                 .build();
     }
 
