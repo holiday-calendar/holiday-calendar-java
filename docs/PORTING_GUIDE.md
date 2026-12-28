@@ -228,9 +228,9 @@ calendars use every one:
 | Factory method | Rule | Used by (examples) |
 |---|---|---|
 | `noRoll()` | No adjustment, ever | SIC (Swiss settlement) |
-| `previousFridayOrFollowingMonday()` | Sat → preceding Fri; Sun → following Mon | US Federal Reserve, most Western markets |
+| `previousFridayOrFollowingMonday()` | Sat → preceding Fri; Sun → following Mon | US national, NYSE, most Western markets |
 | `followingMonday()` | Sat and Sun both → following Mon | CAD (Bank of Canada) |
-| `sundayToMonday()` | Only Sun → following Mon; Sat unchanged | Japan (国民の祝日 substitute-holiday rule) |
+| `sundayToMonday()` | Only Sun → following Mon; Sat unchanged | US Federal Reserve, Japan (国民の祝日 substitute-holiday rule) |
 | `followingSunday()` | Fri and Sat both → following Sun | GCC markets (Friday+Saturday weekend: SA, AE, KW, BH) |
 | `previousThursdayOrFollowingSunday()` | Fri → preceding Thu; Sat → following Sun | Qatar |
 
@@ -704,7 +704,7 @@ Fedwire/RTGS settlement holiday calendar — end to end, from the actual Java so
 to idiomatic Python. It covers all three `Holiday` subtypes actually used by a real
 calendar (`FixedHoliday`, `FloatingHoliday`; USD has no early closes — see XNYS in the
 Java source for an `EarlyCloseHoliday` example) and the
-`previousFridayOrFollowingMonday` roll rule.
+`sundayToMonday` roll rule.
 
 **Core types** (§1.1, §1.4–1.6, translated):
 
@@ -755,19 +755,17 @@ class HolidayDate:
 
 DateRoll = Callable[[date], date]
 
-def previous_friday_or_following_monday() -> DateRoll:
+def sunday_to_monday() -> DateRoll:
     def roll(d: date) -> date:
-        if d.weekday() == 5:    # Saturday -> preceding Friday
-            return d - timedelta(days=1)
-        if d.weekday() == 6:    # Sunday -> following Monday
+        if d.weekday() == 6:    # Sunday -> following Monday; Saturday stays put
             return d + timedelta(days=1)
         return d
     return roll
 ```
 
 See the Java original in `DateRolls.java` (§1.6) for the analogous per-weekday logic
-to replicate for the other five roll strategies (`followingMonday`, `sundayToMonday`,
-`followingSunday`, `previousThursdayOrFollowingSunday`, `noRoll`).
+to replicate for the other five roll strategies (`followingMonday`,
+`previousFridayOrFollowingMonday`, `followingSunday`, `previousThursdayOrFollowingSunday`, `noRoll`).
 
 **`HolidayCalendar.calculate()`**, the core algorithm (§1.3), translated directly:
 
@@ -848,7 +846,7 @@ def build_usd_calendar() -> HolidayCalendar:
     return HolidayCalendar(
         code="USD",
         name="United States (Federal Reserve) Holidays",
-        date_roll=previous_friday_or_following_monday(),
+        date_roll=sunday_to_monday(),
         weekend_days={5, 6},   # Saturday, Sunday
         holidays=holidays,
     )
