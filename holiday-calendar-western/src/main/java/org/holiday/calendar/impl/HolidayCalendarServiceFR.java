@@ -32,6 +32,9 @@ import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
  * a French national holiday — and never includes early-close (half-day)
  * trading sessions.
  *
+ * <p>France grants no substitute day when a public holiday falls on a weekly
+ * rest day, so every holiday is reported on its natural date, weekend or not.
+ *
  * @author <a href="mailto:dave@holiday-calendar.org">Dave Joyce</a>
  */
 public class HolidayCalendarServiceFR extends AbstractHolidayCalendarService {
@@ -48,7 +51,7 @@ public class HolidayCalendarServiceFR extends AbstractHolidayCalendarService {
         return HolidayCalendar.builder()
                 .code(CODE)
                 .name(NAME)
-                .dateRoll(DateRolls.previousFridayOrFollowingMonday())
+                .dateRoll(DateRolls.noRoll())
                 .weekendDays(STANDARD_WEEKEND)
                 .holidays(FrHolidays.baseHolidays())
                 .build();

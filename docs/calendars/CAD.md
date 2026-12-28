@@ -28,7 +28,7 @@
 | Christmas Day | FIXED | — | Yes | |
 | Boxing Day | FLOATING | — | No | Computed via `BoxingDayCAD` — see Notes of Interest |
 
-Easter Monday is **not** observed by `CAD` (unlike `CA` and `XTSE`) — it is not a Bank Act statutory holiday.
+Easter Monday is **not** observed by `CAD` (unlike `CA`) — it is not a Bank Act statutory holiday.
 
 ## Early Closes
 
