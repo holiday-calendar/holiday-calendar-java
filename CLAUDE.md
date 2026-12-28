@@ -2,6 +2,28 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Working rules
+
+- **Worktrees**: work on each issue in its own git worktree, next to the main checkout: `git worktree add -b <branch> ../<worktree-slug> origin/develop`. Keep the main checkout on `develop`.
+- **Authorship**: issues and pull requests are authored by the person you work for. End their text with your last sentence of content, without a "Generated with Claude Code" footer.
+- **Pull requests**: before you open one, read the Pull requests section of `docs/agents/issue-tracker.md`.
+
+## Agent skills
+
+The skills come from the `mattpocock-skills` plugin, alongside this repo's own skills in `.claude/skills/`. Where a plugin skill's defaults differ from the files below or from a repo skill, follow this repo.
+
+### Issue tracker
+
+GitHub Issues in `holiday-calendar/holiday-calendar-java`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, each named after its role. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. See `docs/agents/domain.md`.
+
 ## Build & Test Commands
 
 ```bash
