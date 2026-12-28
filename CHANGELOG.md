@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Holiday `equals`/`hashCode` now include the id (no effect unless an explicit id differs from the derived one)
 - `AbstractHolidayCalendarService` now rejects a null code. Services that implement `HolidayCalendarService` directly (without the abstract base class) must override `getCalendarType()` before `getMetadata()` can be used
 
+### Fixed
+
+- `HolidayCalendarFactory` is now thread-safe. Using a new factory from several threads at once could throw `HolidayCalendarNotFoundException` for codes that exist, `NoSuchElementException`, `NullPointerException` or `ArrayIndexOutOfBoundsException`. Services are now all loaded when the factory is constructed, so a broken provider fails there rather than on first use (#360)
+
 ## [2.1.0] - 2026-08-07
 
 > **Breaking changes** — see [MIGRATION.md](MIGRATION.md) for the full upgrade guide from v1.4.0.

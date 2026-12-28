@@ -46,6 +46,11 @@
  * }
  * }</pre>
  *
+ * <p>A {@code HolidayCalendarFactory} and the {@code HolidayCalendar} objects
+ * provided by this library are safe for use by multiple threads. See
+ * {@link org.holiday.calendar.HolidayCalendarFactory} for what custom
+ * implementations must provide.
+ *
  * @author <a href="mailto:dave@holiday-calendar.org">Dave Joyce</a>
  */
 package org.holiday.calendar;
