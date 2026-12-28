@@ -21,9 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Germany (`DE`) no longer moves holidays that fall on a weekend to Friday or Monday: Germany has no substitute day, so they stay on their own date. `DE` holidays are also no longer flagged rollable, so merging `DE` with a calendar that rolls does not move them (#358)
 - **Behavior change:** `FR` no longer moves weekend holidays to Friday or Monday; France grants no substitute day, so New Year's Day, Labour Day, Victory in Europe Day, Bastille Day, Assumption Day, All Saints' Day, Armistice Day and Christmas Day are reported on their natural dates, including Saturdays and Sundays. `XPAR` is unchanged (#341)
 - `USD` no longer moves a Saturday holiday to the preceding Friday, because Federal Reserve Banks are open that day. The holiday is now reported on the Saturday and the Friday is a business day; Sunday holidays still move to Monday (#351)
 - `XTSE` no longer marks the Toronto Stock Exchange closed on Easter Monday, the National Day for Truth and Reconciliation and Remembrance Day, on which it is open (#357)
+- `HolidayCalendarFactory` is now thread-safe. Using a new factory from several threads at once could throw `HolidayCalendarNotFoundException` for codes that exist, `NoSuchElementException`, `NullPointerException` or `ArrayIndexOutOfBoundsException`. Services are now all loaded when the factory is constructed, so a broken provider fails there rather than on first use (#360)
 - `HolidayCalendar.calculateEarlyCloses()` no longer returns a date on which a full closure is observed, including a closure that date rolling moved there from a neighboring year: the full closure wins. This applies to every calendar, including merged and custom ones. Among the built-in calendars it changes `XASX` and `XPAR`, on years where a holiday rolls onto December 24 or 31, such as 2027-12-24 (#361)
 
 ## [2.1.0] - 2026-08-07

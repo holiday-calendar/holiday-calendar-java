@@ -38,4 +38,5 @@ Not applicable — Christmas Eve and New Year's Eve are modeled as full `FLOATIN
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
 <!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
+<!-- #358: DE stopped moving weekend holidays; the XETR calendar is unchanged, no calendar content changed. -->
 <!-- #361: a full closure now wins over an early close on the same date; no output change for this calendar (no early closes). -->

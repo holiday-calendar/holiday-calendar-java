@@ -8,22 +8,22 @@
 ## Weekend & Date Roll
 
 - **Weekend days:** Saturday+Sunday
-- **Roll strategy:** `DateRolls.previousFridayOrFollowingMonday()`
-- **Rollability exceptions:** Good Friday, Easter Monday, Ascension Day, and Whit Monday are `rollable(false)` (weekday-anchored). All `FIXED` holidays (New Year's Day, Labour Day, German Unity Day, Christmas Day, Boxing Day) are `rollable(true)`.
+- **Roll strategy:** `DateRolls.noRoll()`. Germany has no substitute day: a holiday that falls on a weekend stays on its own date and is not made up on a weekday (see Sources).
+- **Rollability:** no `DE` holiday is rollable, so merging `DE` with a calendar that rolls doesn't move its holidays. In the `DeHolidays` list shared with `XETR`, the fixed-date holidays stay rollable for `XETR` only.
 
 ## Holidays
 
 | Name | Type | First Year | Rollable | Notes |
 |------|------|-----------|----------|-------|
-| New Year's Day | FIXED | — | Yes | |
+| New Year's Day | FIXED | — | No | |
 | Good Friday | FLOATING | — | No | |
 | Easter Monday | FLOATING | — | No | |
-| Labour Day | FIXED | — | Yes | May 1 |
+| Labour Day | FIXED | — | No | May 1 |
 | Ascension Day | FLOATING | — | No | 39 days after Easter Sunday |
 | Whit Monday | FLOATING | — | No | |
-| German Unity Day | FIXED | — | Yes | October 3 |
-| Christmas Day | FIXED | — | Yes | |
-| Boxing Day | FIXED | — | Yes | |
+| German Unity Day | FIXED | — | No | October 3 |
+| Christmas Day | FIXED | — | No | |
+| Boxing Day | FIXED | — | No | |
 
 These are exactly Germany's 9 official nationwide (bundesweite) public holidays — no regional/state (Länder) holidays are included.
 
@@ -37,7 +37,11 @@ Germany observes many additional public holidays at the individual *Land* (state
 
 ## Sources
 
-- No single official German federal government page enumerating exactly these 9 nationwide holidays (as distinct from state-level ones) was captured with a stable citation URL in this pass; the 9-holiday nationwide list is well-established public record, consistent across German public-holiday reference sources
+- Deutscher Bundestag, [Drucksache 20/3615](https://dserver.bundestag.de/btd/20/036/2003615.pdf) (22 September 2022): states that eight nationwide holidays are set by Länder law in addition to German Unity Day, and that there is no rule in Germany for making up a fixed-date holiday that falls on a weekend. It is an opposition motion (Die Linke) asking for such a rule
+- Deutscher Bundestag, [hib 57/2023](https://www.bundestag.de/presse/hib/kurzmeldungen-931108): the Committee on Labour and Social Affairs rejected that motion
+- [Einigungsvertrag Art. 2(2)](https://www.gesetze-im-internet.de/einigvtr/art_2.html): makes October 3 a public holiday
+- [Bayerisches Feiertagsgesetz Art. 1](https://www.gesetze-bayern.de/Content/Document/BayFTG-1): an example of the Länder laws, which list holidays with no substitute-day provision
+- No single official German federal government page enumerating exactly these 9 nationwide holidays (as distinct from state-level ones) was captured with a stable citation URL; the 9-holiday nationwide list is well-established public record
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
 <!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
