@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Holiday `equals`/`hashCode` now include the id (no effect unless an explicit id differs from the derived one)
 - `AbstractHolidayCalendarService` now rejects a null code. Services that implement `HolidayCalendarService` directly (without the abstract base class) must override `getCalendarType()` before `getMetadata()` can be used
 
+### Fixed
+
+- `HolidayCalendar.calculateEarlyCloses()` no longer returns a date on which a full closure is observed, including a closure that date rolling moved there from a neighboring year: the full closure wins. This applies to every calendar, including merged and custom ones. Among the built-in calendars it changes `XASX` and `XPAR`, on years where a holiday rolls onto December 24 or 31, such as 2027-12-24 (#361)
+
 ## [2.1.0] - 2026-08-07
 
 > **Breaking changes** — see [MIGRATION.md](MIGRATION.md) for the full upgrade guide from v1.4.0.

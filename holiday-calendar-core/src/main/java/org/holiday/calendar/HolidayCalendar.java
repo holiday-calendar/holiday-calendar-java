@@ -274,6 +274,13 @@ public class HolidayCalendar {
      * instances are considered; these are inherently non-rollable, so no date
      * rolling is applied.
      *
+     * <p>A full closure wins over an early close: an early close is left out if
+     * any holiday on this calendar is observed on the same date (see
+     * {@link #holidaysOn(LocalDate)}). This includes a holiday that date
+     * rolling moved onto that date, even from the previous or following year.
+     * No date is therefore returned for both an early close and a full
+     * closure.</p>
+     *
      * <p>Early closes are deliberately excluded from {@link #calculate(int)} and
      * are reported exclusively by this method. Each returned {@link HolidayDate}
      * wraps an {@link EarlyCloseHoliday}, whose {@link EarlyCloseHoliday#getCloseTime()}
@@ -290,7 +297,8 @@ public class HolidayCalendar {
      * }</pre>
      *
      * @param year Common Era (CE) year for which to obtain early-close dates
-     * @return chronologically-sorted list of early-close holiday dates
+     * @return chronologically-sorted list of early-close holiday dates, excluding
+     *         those on which a full closure is observed
      * @see EarlyCloseHoliday
      * @see #calculate(int)
      * @see #hasEarlyCloses()
@@ -301,6 +309,7 @@ public class HolidayCalendar {
             .<HolidayDate>mapMulti((holiday, sink) ->
                 holiday.dateForYear(year).ifPresent(date -> sink.accept(new HolidayDate(holiday, date)))
             )
+            .filter(earlyClose -> !isHoliday(earlyClose.getDate()))
             .sorted(Comparator.comparing(HolidayDate::getDate))
             .toList();
     }
@@ -308,7 +317,9 @@ public class HolidayCalendar {
     /**
      * Determine whether this calendar has any {@link EarlyCloseHoliday}
      * entries configured. This is a cheap, year-independent check that lets
-     * callers branch without invoking {@link #calculateEarlyCloses(int)}.
+     * callers branch without invoking {@link #calculateEarlyCloses(int)}. It
+     * reports what is configured, so that method may still return an empty list
+     * for a year in which full closures displace every early close.
      *
      * @return {@code true} if this calendar has at least one early-close holiday
      * @see #calculateEarlyCloses(int)

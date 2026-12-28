@@ -50,3 +50,4 @@ The July 3rd and Christmas Eve early closes share a common suppression pattern â
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
 <!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
+<!-- #361: a full closure now wins over an early close on the same date; no output change for this calendar. -->
