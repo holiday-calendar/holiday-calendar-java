@@ -32,6 +32,9 @@ import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
  * Year's Eve are correctly absent, as they are Xetra/Frankfurt-specific
  * market closures, not German public holidays.
  *
+ * <p>Germany has no substitute day, so a holiday that falls on a weekend
+ * stays on its own date.
+ *
  * @author <a href="mailto:dave@holiday-calendar.org">Dave Joyce</a>
  */
 public class HolidayCalendarServiceDE extends AbstractHolidayCalendarService {
@@ -48,7 +51,7 @@ public class HolidayCalendarServiceDE extends AbstractHolidayCalendarService {
         return HolidayCalendar.builder()
                 .code(CODE)
                 .name(NAME)
-                .dateRoll(DateRolls.previousFridayOrFollowingMonday())
+                .dateRoll(DateRolls.noRoll())
                 .weekendDays(STANDARD_WEEKEND)
                 .holidays(DeHolidays.baseHolidays())
                 .build();
