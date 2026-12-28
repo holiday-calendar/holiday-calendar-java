@@ -19,12 +19,14 @@ Shares all 9 of `AU`'s holidays verbatim, including Easter Saturday (with its WA
 
 | Name | Close Time | Time Zone | Notes |
 |------|-----------|-----------|-------|
-| Christmas Eve | 14:10 | Australia/Sydney | Suppressed entirely (not shifted) when December 24 falls on a Saturday or Sunday |
-| New Year's Eve | 14:10 | Australia/Sydney | Suppressed entirely (not shifted) when December 31 falls on a Saturday or Sunday |
+| Christmas Eve | 14:10 | Australia/Sydney | Suppressed entirely (not shifted) when December 24 falls on a Saturday or Sunday; also left out when a full closure is observed on that date |
+| New Year's Eve | 14:10 | Australia/Sydney | Suppressed entirely (not shifted) when December 31 falls on a Saturday or Sunday; also left out when a full closure is observed on that date |
 
 ## Notes of Interest
 
 The 14:10 (2:10pm) AEDT/AEST early-close time for both Christmas Eve and New Year's Eve was independently confirmed via ASX's own official trading-hours notice during this research pass, including the detail that the Cash Market Closing Single Price Auction runs 30 seconds after the 14:10 cutoff, with late-trading session states starting at 14:21:30 — matching this project's implementation exactly.
+
+**A full closure wins over an early close (#361).** When December 25 and the following January 1 fall on a Saturday, this calendar observes Christmas Day on Friday December 24 and New Year's Day on Friday December 31. Those dates are full closures, so `calculateEarlyCloses()` returns neither early close in such years (for example 2021, 2027 and 2032).
 
 ## Sources
 
@@ -32,3 +34,4 @@ The 14:10 (2:10pm) AEDT/AEST early-close time for both Christmas Eve and New Yea
 
 <!-- #325: source @author email updated to dave@holiday-calendar.org; no calendar content changed. -->
 <!-- PR #348: core business-day API, holiday ids and calendar metadata added; no calendar content changed. -->
+<!-- #361: an early close on a full-closure date is now left out; see Early Closes above. -->

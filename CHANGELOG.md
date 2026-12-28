@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `USD` no longer moves a Saturday holiday to the preceding Friday, because Federal Reserve Banks are open that day. The holiday is now reported on the Saturday and the Friday is a business day; Sunday holidays still move to Monday (#351)
 - `XTSE` no longer marks the Toronto Stock Exchange closed on Easter Monday, the National Day for Truth and Reconciliation and Remembrance Day, on which it is open (#357)
 - `HolidayCalendarFactory` is now thread-safe. Using a new factory from several threads at once could throw `HolidayCalendarNotFoundException` for codes that exist, `NoSuchElementException`, `NullPointerException` or `ArrayIndexOutOfBoundsException`. Services are now all loaded when the factory is constructed, so a broken provider fails there rather than on first use (#360)
+- `HolidayCalendar.calculateEarlyCloses()` no longer returns a date on which a full closure is observed, including a closure that date rolling moved there from a neighboring year: the full closure wins. This applies to every calendar, including merged and custom ones. Among the built-in calendars it changes `XASX` and `XPAR`, on years where a holiday rolls onto December 24 or 31, such as 2027-12-24 (#361)
 
 ## [2.1.0] - 2026-08-07
 
