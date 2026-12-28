@@ -31,14 +31,17 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
 
 /**
  * Service for provision of the Toronto Stock Exchange (TSX) trading holiday
  * calendar. Distinct from {@link HolidayCalendarServiceCA}, the Canada
- * national holiday calendar: this calendar additionally includes a TSX
- * Christmas Eve early close.
+ * national holiday calendar: the exchange is open on Easter Monday, the
+ * National Day For Truth and Reconciliation and Remembrance Day, so this
+ * calendar omits them, and it additionally includes a TSX Christmas Eve early
+ * close.
  *
  * <p>TSX's weekend substitution rule, per TMX Group's official Holiday
  * Operating Schedule (verified against the 2021 and 2016 published
@@ -59,6 +62,8 @@ public class HolidayCalendarServiceXTSE extends AbstractHolidayCalendarService {
     private static final String CODE = "XTSE";
     private static final String NAME = "Canada (Toronto Stock Exchange) Holidays";
     private static final ZoneId TSX_ZONE = ZoneId.of("America/Toronto");
+    /** Holidays in the shared Canadian list on which the exchange is open. */
+    private static final Set<String> OPEN_ON = Set.of("Easter Monday", "Remembrance Day");
 
     public HolidayCalendarServiceXTSE() {
         super(CODE, NAME);
@@ -71,13 +76,6 @@ public class HolidayCalendarServiceXTSE extends AbstractHolidayCalendarService {
 
     @Override
     public HolidayCalendar getHolidayCalendar() {
-        final Holiday nationalDayForTruthAndReconciliation = Holiday.builder()
-                .name("National Day For Truth and Reconciliation")
-                .description("Recognition of the legacy of the Canadian Indian residential school system")
-                .type(Holiday.Type.FIXED)
-                .monthDay(Month.SEPTEMBER, 30)
-                .rollable(false)
-                .build();
         final Holiday christmasEveEarlyClose = Holiday.builder()
                 .name("Christmas Eve")
                 .description("TSX 1:00pm local early close; occurs whenever "
@@ -104,7 +102,7 @@ public class HolidayCalendarServiceXTSE extends AbstractHolidayCalendarService {
                 .build();
 
         final List<Holiday> holidays = new ArrayList<>(CanadaHolidays.baseHolidays());
-        holidays.add(nationalDayForTruthAndReconciliation);
+        holidays.removeIf(holiday -> OPEN_ON.contains(holiday.getName()));
         holidays.add(christmasEveEarlyClose);
         holidays.add(christmas);
         holidays.add(boxingDay);
