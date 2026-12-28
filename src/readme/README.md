@@ -257,6 +257,18 @@ Register the service in `META-INF/services/org.holiday.calendar.HolidayCalendarS
 
 Contributions are welcome! Please read the [Contributing Guide](CONTRIBUTING.md) before opening an issue or pull request. This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md) — all participants are expected to uphold it.
 
+## Claude Code skills
+
+This repo uses [Matt Pocock's skills](https://github.com/mattpocock/skills). [`docs/agents/`](docs/agents/) tells the skills how this repo works. You don't need them to contribute.
+
+If you use Claude Code and don't have the plugin yet, run this once in your clone:
+
+```bash
+claude plugin install mattpocock-skills@claude-plugins-official --scope project
+```
+
+For cloud sessions, add the plugin to your account under [claude.ai plugins](https://claude.ai/customize/plugins).
+
 ## License
 
 Holiday Calendar is released under the [GNU Lesser General Public License, version 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
