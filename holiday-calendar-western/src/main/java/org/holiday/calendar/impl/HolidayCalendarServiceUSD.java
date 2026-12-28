@@ -37,6 +37,10 @@ import static org.holiday.calendar.HolidayCalendar.STANDARD_WEEKEND;
  * calendar: includes Columbus Day and Veterans Day; excludes Good Friday and
  * Day After Thanksgiving (NYSE-only market conventions).
  *
+ * <p>A holiday falling on a Sunday is observed the following Monday. A holiday
+ * falling on a Saturday stays on Saturday, because Federal Reserve Banks are
+ * open the preceding Friday.
+ *
  * @author <a href="mailto:dave@holiday-calendar.org">Dave Joyce</a>
  * @see <a href="https://www.federalreserve.gov/aboutthefed/k8.htm">Federal Reserve Holiday Schedule (K.8)</a>
  */
@@ -82,8 +86,8 @@ public class HolidayCalendarServiceUSD extends AbstractHolidayCalendarService {
         // Juneteenth became a federal holiday on June 17, 2021. Implemented as
         // FLOATING so the Observance can return null for years before 2021,
         // causing HolidayCalendar.calculate() to silently omit it.
-        // rollable(true) applies the Saturday→Friday / Sunday→Monday roll
-        // (e.g., June 19, 2021 was Saturday → observed Friday June 18, 2021).
+        // rollable(true) applies the Sunday→Monday roll
+        // (e.g., June 19, 2022 was Sunday → observed Monday June 20, 2022).
         final Holiday juneteenth = Holiday.builder()
                                           .name("Juneteenth")
                                           .description("Commemoration of emancipation of African-American slaves")
@@ -138,7 +142,7 @@ public class HolidayCalendarServiceUSD extends AbstractHolidayCalendarService {
         return HolidayCalendar.builder()
                 .code(CODE)
                 .name(NAME)
-                .dateRoll(DateRolls.previousFridayOrFollowingMonday())
+                .dateRoll(DateRolls.sundayToMonday())
                 .weekendDays(STANDARD_WEEKEND)
                 .holiday(newYearsDay)
                 .holiday(mlkDay)

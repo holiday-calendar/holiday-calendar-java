@@ -34,28 +34,28 @@ public class HolidayCalendarServiceUSDTest extends AbstractHolidayCalendarServic
     @DataProvider
     @Override
     Iterator<Object[]> expectedHolidayOccurrences() {
-        // Juneteenth 2021: Jun 19 is Saturday → rolls to Friday Jun 18
-        final Object[] juneteenth21   = {2021, "Juneteenth",       LocalDate.of(2021, Month.JUNE,     18)};
+        // Juneteenth 2021: Jun 19 is Saturday → stays Saturday
+        final Object[] juneteenth21   = {2021, "Juneteenth",       LocalDate.of(2021, Month.JUNE,     19)};
         // Juneteenth 2022: Jun 19 is Sunday → rolls to Monday Jun 20
         final Object[] juneteenth22   = {2022, "Juneteenth",       LocalDate.of(2022, Month.JUNE,     20)};
         // Juneteenth 2023: Jun 19 is Monday → no roll
         final Object[] juneteenth23   = {2023, "Juneteenth",       LocalDate.of(2023, Month.JUNE,     19)};
         // Independence Day 2021: Jul 4 is Sunday → rolls to Monday Jul 5
         final Object[] independence21 = {2021, "Independence Day", LocalDate.of(2021, Month.JULY,      5)};
-        // Independence Day 2020: Jul 4 is Saturday → rolls to Friday Jul 3
-        final Object[] independence20 = {2020, "Independence Day", LocalDate.of(2020, Month.JULY,      3)};
+        // Independence Day 2020: Jul 4 is Saturday → stays Saturday
+        final Object[] independence20 = {2020, "Independence Day", LocalDate.of(2020, Month.JULY,      4)};
         // Veterans Day 2018: Nov 11 is Sunday → rolls to Monday Nov 12
         final Object[] veteransDay18  = {2018, "Veterans Day",     LocalDate.of(2018, Month.NOVEMBER, 12)};
-        // Veterans Day 2023: Nov 11 is Saturday → rolls to Friday Nov 10
-        final Object[] veteransDay23  = {2023, "Veterans Day",     LocalDate.of(2023, Month.NOVEMBER, 10)};
-        // Christmas 2021: Dec 25 is Saturday → rolls to Friday Dec 24
-        final Object[] christmas21    = {2021, "Christmas Day",    LocalDate.of(2021, Month.DECEMBER, 24)};
+        // Veterans Day 2023: Nov 11 is Saturday → stays Saturday
+        final Object[] veteransDay23  = {2023, "Veterans Day",     LocalDate.of(2023, Month.NOVEMBER, 11)};
+        // Christmas 2021: Dec 25 is Saturday → stays Saturday
+        final Object[] christmas21    = {2021, "Christmas Day",    LocalDate.of(2021, Month.DECEMBER, 25)};
         // Christmas 2022: Dec 25 is Sunday → rolls to Monday Dec 26
         final Object[] christmas22    = {2022, "Christmas Day",    LocalDate.of(2022, Month.DECEMBER, 26)};
         // New Year's 2021: Jan 1 is Friday → no roll
         final Object[] newYears21     = {2021, "New Year's Day",   LocalDate.of(2021, Month.JANUARY,   1)};
-        // New Year's 2022: Jan 1 is Saturday → rolls to Friday Dec 31 of prior year
-        final Object[] newYears22     = {2022, "New Year's Day",   LocalDate.of(2021, Month.DECEMBER, 31)};
+        // New Year's 2022: Jan 1 is Saturday → stays Saturday
+        final Object[] newYears22     = {2022, "New Year's Day",   LocalDate.of(2022, Month.JANUARY,   1)};
         // Columbus Day 2021: Oct 11 is Monday → no roll
         final Object[] columbusDay21  = {2021, "Columbus Day",     LocalDate.of(2021, Month.OCTOBER,  11)};
         return Arrays.asList(
@@ -66,6 +66,26 @@ public class HolidayCalendarServiceUSDTest extends AbstractHolidayCalendarServic
                 newYears21, newYears22,
                 columbusDay21
         ).listIterator();
+    }
+
+    /** Fridays before Saturday holidays on which Federal Reserve Banks are open (K.8). */
+    @DataProvider
+    Object[][] fridaysBeforeSaturdayHolidays() {
+        return new Object[][] {
+                {LocalDate.of(2026, Month.JULY,      3)},
+                {LocalDate.of(2027, Month.JUNE,     18)},
+                {LocalDate.of(2027, Month.DECEMBER, 24)},
+                {LocalDate.of(2027, Month.DECEMBER, 31)},
+                {LocalDate.of(2028, Month.NOVEMBER, 10)},
+        };
+    }
+
+    @Test(dataProvider = "fridaysBeforeSaturdayHolidays",
+          dependsOnMethods = "testHolidayCalendarFactoryCreate")
+    public void testFridayBeforeSaturdayHolidayIsBusinessDay(LocalDate friday) {
+        final HolidayCalendar calendar = factory.create(CODE);
+        assertTrue(calendar.isBusinessDay(friday),
+                "Federal Reserve Banks are open on " + friday);
     }
 
     @Test(dependsOnMethods = "testHolidayCalendarFactoryCreate")
